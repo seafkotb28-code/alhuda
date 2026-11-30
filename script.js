@@ -26,7 +26,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // Firebase Configuration
   // =============================================
   const firebaseConfig = {
-    apiKey: "AIzaSyAfudLkIDcmaMi3fh7azialxwfkyMoe7TY",
+    apiKey: "AIzaSyAfudlKiDcmaMi3fh7azialxwfkYMoe7TY",
     authDomain: "alhuda-2523a.firebaseapp.com",
     projectId: "alhuda-2523a",
     storageBucket: "alhuda-2523a.firebasestorage.app",
@@ -40,7 +40,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     try {
       firebase.initializeApp(firebaseConfig);
       firebaseAuth = firebase.auth();
-      firebaseAuth.setLanguage('ar');
+      if (typeof firebaseAuth.setLanguage === 'function') firebaseAuth.setLanguage('ar');
       console.log("Firebase initialized successfully.");
     } catch (e) {
       console.error("Firebase init error:", e);

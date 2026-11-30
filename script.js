@@ -529,7 +529,7 @@ const surahNames = [
       wasit: 'ar-tafsir-al-wasit',
       gharib: 'al-muyassar-fi-al-gharib'
     };
-    const slug = slugMap[source] || 'ar-tafsir-saadi';
+    const slug = slugMap[source] || 'ar-tafsir-muyassar';
     const url = `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/${slug}/${currentSurahNum}/${selectedAyahForTafsir}.json`;
   
     try {

@@ -7,7 +7,19 @@
 // التهيئة وتسجيل الـ Service Worker
 // =============================================
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      // لو في نسخة جديدة من الموقع، حدّثها
+      reg.addEventListener('updatefound', () => {
+        const worker = reg.installing;
+        if (worker) worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+            console.log('نسخة جديدة من الهدى جاهزة — أعد تحميل الصفحة للتحديث.');
+          }
+        });
+      });
+    }).catch((e) => console.warn('Service worker registration failed:', e));
+  });
   }
   
   // =============================================
@@ -39,14 +51,14 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // 0. الوضع الداكن (Dark Mode)
   // =============================================
   function initTheme() {
-    const savedTheme = localStorage.getItem('alhoda-theme') || 'light';
+    const savedTheme = localStorage.getItem('alhoda-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     const btn = document.getElementById('theme-btn');
     if (btn) btn.innerText = savedTheme === 'dark' ? '☀️' : '🌙';
   }
   
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('alhoda-theme', next);
@@ -1270,3 +1282,7 @@ const lecturesData = [
       try { loadPrayerTimesForUser(); } catch(e) {}
     }, 60000);
   });
+
+  // ورقة "المزيد" في شريط التنقل
+  function openMoreSheet() { document.getElementById('more-sheet').style.display = 'flex'; }
+  function closeMoreSheet() { document.getElementById('more-sheet').style.display = 'none'; }

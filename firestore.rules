@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // بيانات كل مستخدم وتقدمه — هو بس اللي يقرا ويكتب
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /daily/{day} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // منشورات المجتمع: القراءة للكل، والكتابة لصاحب الحساب
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.likeCount == 0
+                    && request.resource.data.likedBy.size() == 0;
+      allow update: if request.auth != null
+                    && (
+                         resource.data.uid == request.auth.uid
+                         || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedBy', 'likeCount'])
+                       );
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+    // مجموعات التسبيح المشترك
+    match /groups/{groupId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if request.auth != null
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                         .hasOnly(['tasbeehTotal', 'members', 'memberCount', 'name', 'emoji', 'phrase']);
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+
+      match /contrib/{uid} {
+        allow read: if true;
+        allow write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}

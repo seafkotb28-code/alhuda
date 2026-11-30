@@ -522,10 +522,12 @@ const surahNames = [
     contentBody.innerText = "جاري تحميل التفسير...";
   
     const slugMap = {
-      saadi: 'ar-tafsir-saadi',
+      saadi: 'ar-tafsir-as-saadi',
       muyassar: 'ar-tafsir-muyassar',
-      jalalayn: 'ar-tafseer-al-jalalayn',
-      mukhtasar: 'ar-tafsir-mukhtasar'
+      jalalayn: 'ar-tafsir-al-jalalayn',
+      mukhtasar: 'ar-tafsir-al-mukhtasar',
+      wasit: 'ar-tafsir-al-wasit',
+      gharib: 'al-muyassar-fi-al-gharib'
     };
     const slug = slugMap[source] || 'ar-tafsir-saadi';
     const url = `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/${slug}/${currentSurahNum}/${selectedAyahForTafsir}.json`;

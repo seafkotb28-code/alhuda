@@ -120,9 +120,9 @@
         </div>
       </div>
       <div class="azkar-reader-bottom">
-        <button class="azkar-tap-circle" id="azkar-tap-circle" onclick="azkarTap(event)">
+        <div class="azkar-tap-circle" id="azkar-tap-circle" role="button" aria-label="سبّح">
           <span id="azkar-tap-count">1</span>
-        </button>
+        </div>
         <div class="azkar-next-line" id="azkar-next-line"></div>
       </div>
     `;
@@ -130,14 +130,29 @@
 
     const body = overlay.querySelector('#azkar-reader-body');
     let touchStartX = null;
+    let tapBlockedUntil = 0;
     body.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
     body.addEventListener('touchend', (e) => {
       if (touchStartX === null) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       touchStartX = null;
       if (Math.abs(dx) < 60) return;
+      tapBlockedUntil = Date.now() + 500;
       if (dx < 0) goNext(); else goPrev();
     }, { passive: true });
+
+    // منع قائمة النسخ/البحث بتاعة المتصفح (شكل جوجل) جوه شاشة الأذكار
+    const blockSelection = (e) => { e.preventDefault(); };
+    overlay.addEventListener('contextmenu', blockSelection);
+    overlay.addEventListener('selectstart', blockSelection);
+    overlay.addEventListener('dragstart', blockSelection);
+
+    // أي دوسة في أي حتة على الشاشة تتحسب تسبيحة
+    overlay.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, input, select, textarea')) return;
+      if (Date.now() < tapBlockedUntil) return;
+      azkarTap();
+    });
     return overlay;
   }
 
@@ -260,7 +275,7 @@
       goNext();
       return;
     }
-    if (typeof triggerVibration === 'function') triggerVibration();
+    if (typeof triggerVibration === 'function') triggerVibration(70);
     map[itemId] = current - 1;
     writeMap(map);
 

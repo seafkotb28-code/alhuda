@@ -509,46 +509,69 @@
     }
     body.innerHTML = '<div class="empty-state">بيتحمّل...</div>';
     if (unsubDaily) { unsubDaily(); unsubDaily = null; }
-    unsubDaily = db.collection('users').doc(cloudUser.uid).collection('daily')
-      .orderBy(firebase.firestore.FieldPath.documentId(), 'desc').limit(14)
-      .onSnapshot((snap) => {
-        const days = [];
-        snap.forEach((doc) => days.push(Object.assign({ day: doc.id }, doc.data())));
-        if (!days.length) {
-          body.innerHTML = '<div class="empty-state">لسه مفيش نشاط مسجّل. ابدأ سبحة أو صفحة قرآن وهتلاقيها هنا.</div>';
-          return;
-        }
-        const today = days[0] && days[0].day === todayKey() ? days[0] : { tasbeeh: 0, quranPages: 0, azkarCompleted: 0, posts: 0 };
-        let html = `
-          <div class="history-today">
-            <div class="history-today-title">النهاردة</div>
-            <div class="history-stats">
-              <div class="history-stat"><span class="history-num">${formatNumber(today.tasbeeh || 0)}</span><span class="history-lbl">تسبيحة</span></div>
-              <div class="history-stat"><span class="history-num">${formatNumber(today.quranPages || 0)}</span><span class="history-lbl">صفحة قرآن</span></div>
-              <div class="history-stat"><span class="history-num">${formatNumber(today.azkarCompleted || 0)}</span><span class="history-lbl">ذكر مكتمل</span></div>
-              <div class="history-stat"><span class="history-num">${formatNumber(today.posts || 0)}</span><span class="history-lbl">منشور</span></div>
-            </div>
-          </div>
-          <div class="history-list-title">آخر ١٤ يوم</div>
-          <div class="history-list">
-        `;
-        days.forEach((d) => {
-          const label = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(d.day + 'T12:00:00'));
-          html += `
-            <div class="history-row">
-              <div class="history-row-day">${label}</div>
-              <div class="history-row-chips">
-                <span>📿 ${formatNumber(d.tasbeeh || 0)}</span>
-                <span>📖 ${formatNumber(d.quranPages || 0)}</span>
-                <span>✨ ${formatNumber(d.azkarCompleted || 0)}</span>
+    const dailyCol = db.collection('users').doc(cloudUser.uid).collection('daily');
+    const dayKeys = [];
+    for (let i = 0; i < 14; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      dayKeys.push(new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d));
+    }
+    const daysByKey = {};
+
+    function paintHistory() {
+      const days = dayKeys
+        .map((k) => daysByKey[k])
+        .filter(Boolean)
+        .sort((a, b) => String(b.day).localeCompare(String(a.day)));
+      if (!days.length) {
+        body.innerHTML = '<div class="empty-state">لسه مفيش نشاط مسجّل. ابدأ سبحة أو صفحة قرآن وهتلاقيها هنا.</div>';
+        return;
+      }
+          const today = days[0] && days[0].day === todayKey() ? days[0] : { tasbeeh: 0, quranPages: 0, azkarCompleted: 0, posts: 0 };
+          let html = `
+            <div class="history-today">
+              <div class="history-today-title">النهاردة</div>
+              <div class="history-stats">
+                <div class="history-stat"><span class="history-num">${formatNumber(today.tasbeeh || 0)}</span><span class="history-lbl">تسبيحة</span></div>
+                <div class="history-stat"><span class="history-num">${formatNumber(today.quranPages || 0)}</span><span class="history-lbl">صفحة قرآن</span></div>
+                <div class="history-stat"><span class="history-num">${formatNumber(today.azkarCompleted || 0)}</span><span class="history-lbl">ذكر مكتمل</span></div>
+                <div class="history-stat"><span class="history-num">${formatNumber(today.posts || 0)}</span><span class="history-lbl">منشور</span></div>
               </div>
-            </div>`;
+            </div>
+            <div class="history-list-title">آخر ١٤ يوم</div>
+            <div class="history-list">
+          `;
+          days.forEach((d) => {
+            const label = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(d.day + 'T12:00:00'));
+            html += `
+              <div class="history-row">
+                <div class="history-row-day">${label}</div>
+                <div class="history-row-chips">
+                  <span>📿 ${formatNumber(d.tasbeeh || 0)}</span>
+                  <span>📖 ${formatNumber(d.quranPages || 0)}</span>
+                  <span>✨ ${formatNumber(d.azkarCompleted || 0)}</span>
+                </div>
+              </div>`;
+          });
+          html += '</div>';
+          body.innerHTML = html;
+    }
+
+    // بنقرا كل يوم لوحده بدل استعلام مرتب — أسرع ومش محتاج فهارس
+    Promise.all(dayKeys.slice(1).map((k) => dailyCol.doc(k).get()
+      .then((doc) => { if (doc.exists) daysByKey[k] = Object.assign({ day: k }, doc.data()); })
+      .catch(() => null)))
+      .then(() => {
+        paintHistory();
+        unsubDaily = dailyCol.doc(dayKeys[0]).onSnapshot((doc) => {
+          if (doc.exists) daysByKey[dayKeys[0]] = Object.assign({ day: dayKeys[0] }, doc.data());
+          paintHistory();
+        }, (err) => {
+          console.warn('history error', err);
+          if (!Object.keys(daysByKey).length) {
+            body.innerHTML = '<div class="empty-state">تعذر تحميل السجل: ' + escapeHtml(friendlyError(err)) + '</div>';
+          }
         });
-        html += '</div>';
-        body.innerHTML = html;
-      }, (err) => {
-        console.warn('history error', err);
-        body.innerHTML = '<div class="empty-state">تعذر تحميل السجل: ' + escapeHtml(friendlyError(err)) + '</div>';
       });
   }
 

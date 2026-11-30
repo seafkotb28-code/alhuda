@@ -147,9 +147,9 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // =============================================
   // 2. التنقل والاهتزاز
   // =============================================
-  function triggerVibration() {
+  function triggerVibration(duration) {
     if ("vibrate" in navigator) {
-      try { navigator.vibrate(35); } catch(e){}
+      try { navigator.vibrate(duration || 35); } catch(e){}
     }
   }
   

@@ -395,10 +395,11 @@ const surahNames = [
   function toArabicDigits(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
   function mushafImgUrl(p) { return MUSHAF_IMG_BASE + String(p).padStart(3, '0') + '.jpg'; }
 
-  function renderMushafPage() {
-    const img = document.getElementById('mushaf-page-img');
-    if (!img) return;
-    img.src = mushafImgUrl(mushafPage);
+  const mushafPageCache = {};
+
+  async function renderMushafPage() {
+    const box = document.getElementById('mushaf-text-page');
+    if (!box) return;
     const sIdx = PAGE_SURAH[mushafPage - 1] || currentSurahNum;
     const surahLabel = document.getElementById('mushaf-surah-label');
     if (surahLabel) surahLabel.innerText = 'سورة ' + (surahNames[sIdx - 1] || currentSurahName);
@@ -406,7 +407,61 @@ const surahNames = [
     if (juzLabel) juzLabel.innerText = 'الجزء ' + JUZ_ORDINALS[(PAGE_JUZ[mushafPage - 1] || 1) - 1];
     const numEl = document.getElementById('mushaf-page-num');
     if (numEl) numEl.innerText = toArabicDigits(mushafPage);
+    if (mushafPageCache[mushafPage]) { box.innerHTML = mushafPageCache[mushafPage]; return; }
+    box.innerHTML = '<div class="mushaf-loading">جاري تحميل الصفحة...</div>';
+    try {
+      const res = await fetch('https://api.qurancdn.com/api/qdc/verses/by_page/' + mushafPage + '?language=ar&words=false&fields=text_uthmani_tajweed&per_page=50');
+      if (!res.ok) throw new Error('page fetch failed');
+      const data = await res.json();
+      let html = '';
+      (data.verses || []).forEach(v => {
+        const parts = v.verse_key.split(':');
+        const sNum = +parts[0], aNum = +parts[1];
+        if (aNum === 1) {
+          html += '<div class="mushaf-surah-banner">﴿ سورة ' + (surahNames[sNum - 1] || '') + ' ﴾</div>';
+          if (sNum !== 1 && sNum !== 9) html += '<div class="mushaf-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+        }
+        html += '<span class="mush-ayah" data-s="' + sNum + '" data-a="' + aNum + '">' + v.text_uthmani_tajweed + '</span> ';
+      });
+      mushafPageCache[mushafPage] = html;
+      if (document.getElementById('mushaf-page-num') && toArabicDigits(mushafPage) === document.getElementById('mushaf-page-num').innerText) box.innerHTML = html;
+    } catch (e) {
+      box.innerHTML = '<div class="mushaf-loading">تعذر تحميل الصفحة، تحقق من الإنترنت ثم قلّب للصفحة مرة أخرى.</div>';
+    }
   }
+
+  // النقر على آية داخل صفحة المصحف يفتح ورقة التفسير
+  let sheetAyah = { s: 1, a: 1 };
+  document.addEventListener('click', function (e) {
+    const ay = e.target.closest && e.target.closest('.mush-ayah');
+    if (!ay) return;
+    triggerVibration();
+    openAyahSheet(+ay.dataset.s, +ay.dataset.a);
+  });
+
+  window.openAyahSheet = function (sNum, aNum) {
+    sheetAyah = { s: sNum, a: aNum };
+    currentSurahNum = sNum;
+    currentSurahName = surahNames[sNum - 1] || currentSurahName;
+    const t = document.getElementById('ayah-sheet-title');
+    if (t) t.innerText = 'سورة ' + currentSurahName + ' - الآية ' + toArabicDigits(aNum);
+    const b = document.getElementById('ayah-sheet-body');
+    if (b) b.innerHTML = '';
+    document.getElementById('ayah-sheet').style.display = 'flex';
+  };
+  window.closeAyahSheet = function () { document.getElementById('ayah-sheet').style.display = 'none'; };
+  window.ayahSheetTafsir = async function (key) {
+    const b = document.getElementById('ayah-sheet-body');
+    b.innerHTML = '<div class="mushaf-loading">جاري تحميل التفسير...</div>';
+    try {
+      const map = await loadSurahTafsir(sheetAyah.s, key);
+      const txt = (map && map[String(sheetAyah.a)]) || 'لا يوجد تفسير لهذه الآية في هذا الكتاب.';
+      b.innerHTML = '<div class="sheet-book-title">' + TAFSIR_BOOKS[key].name + '</div><div class="sheet-book-text"></div>';
+      b.querySelector('.sheet-book-text').innerText = txt;
+    } catch (e) { b.innerHTML = '<div class="mushaf-loading">تعذر تحميل التفسير، تحقق من الإنترنت.</div>'; }
+  };
+  window.ayahSheetListen = function () { playAyahAudio(sheetAyah.s, sheetAyah.a); };
+  window.ayahSheetBooks = function () { closeAyahSheet(); openTafsirModal(sheetAyah.s, sheetAyah.a); };
 
   window.mushafNextPage = function () { triggerVibration(); if (mushafPage < 604) { mushafPage++; renderMushafPage(); } };
   window.mushafPrevPage = function () { triggerVibration(); if (mushafPage > 1) { mushafPage--; renderMushafPage(); } };

@@ -220,6 +220,7 @@
           <option value="minsh">الشيخ محمد صديق المنشاوي</option>
           <option value="basit">الشيخ عبد الباسط عبد الصمد</option>
           <option value="dossari">الشيخ ياسر الدوسري</option>
+          <option value="ajbr">الشيخ علي جابر</option>
         </select>
 
         <div style="margin: 6px 0;">
@@ -239,10 +240,24 @@
 
       <div class="surah-reader-box">
         <div class="surah-tools-bar">
-          <button class="inline-tafsir-toggle" id="inline-tafsir-toggle" onclick="toggleInlineTafsir(this)">📖 التفسير تحت الآيات (الميسّر + المختصر)</button>
+          <button class="view-mode-btn active" id="view-mode-mushaf" onclick="setSurahViewMode('mushaf')">🕋 المصحف</button>
+          <button class="view-mode-btn" id="view-mode-tafsir" onclick="setSurahViewMode('tafsir')">📖 التفسير بالآيات</button>
+          <button class="inline-tafsir-toggle" id="inline-tafsir-toggle" onclick="toggleInlineTafsir(this)" style="display:none">📖 التفسير تحت الآيات (الميسّر + المختصر)</button>
         </div>
-        <div class="surah-hint-bar">💡 تحت كل آية تجد الميسّر والمختصر ومعاني الكلمات، و🔊 للاستماع للآية</div>
-        <div class="surah-text-display" id="surah-text-content">جاري تحميل الآيات المباركة...</div>
+        <div class="surah-hint-bar" id="surah-hint-bar">💡 اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى 📖 التفسير بالآيات لعرض التفسير تحت كل آية</div>
+        <div class="mushaf-view" id="mushaf-view">
+          <div class="mushaf-top-bar">
+            <span id="mushaf-juz-label">الجزء الأول</span>
+            <span id="mushaf-surah-label">سورة الفاتحة</span>
+          </div>
+          <img id="mushaf-page-img" class="mushaf-page-img" alt="صفحة من المصحف الشريف" loading="lazy">
+          <div class="mushaf-bottom-bar">
+            <button class="mushaf-nav-btn" onclick="mushafNextPage()">التالية ›</button>
+            <span class="mushaf-page-num" id="mushaf-page-num">١</span>
+            <button class="mushaf-nav-btn" onclick="mushafPrevPage()">‹ السابقة</button>
+          </div>
+        </div>
+        <div class="surah-text-display" id="surah-text-content" style="display:none">جاري تحميل الآيات المباركة...</div>
       </div>
     </div>
 
@@ -394,6 +409,11 @@
           <option value="mukhtasar">المختصر في التفسير</option>
           <option value="wasit">التفسير الوسيط</option>
           <option value="gharib">معاني الكلمات (الميسر في غريب القرآن)</option>
+          <option value="ibnkathir">تفسير ابن كثير</option>
+          <option value="tabari">تفسير الطبري</option>
+          <option value="baghawi">تفسير البغوي</option>
+          <option value="thaalibi">تفسير الثعلبي</option>
+          <option value="jamiwajiz">الجامع الواجز في التفسير</option>
         </select>
       </div>
       <div class="tafsir-content-body" id="tafsir-content-body">جاري جلب التفسير...</div>

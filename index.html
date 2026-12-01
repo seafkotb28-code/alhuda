@@ -21,6 +21,8 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -250,7 +252,7 @@
             <span id="mushaf-juz-label">الجزء الأول</span>
             <span id="mushaf-surah-label">سورة الفاتحة</span>
           </div>
-          <img id="mushaf-page-img" class="mushaf-page-img" alt="صفحة من المصحف الشريف" loading="lazy">
+          <div id="mushaf-text-page" class="mushaf-text-page">جاري تحميل الصفحة...</div>
           <div class="mushaf-bottom-bar">
             <button class="mushaf-nav-btn" onclick="mushafNextPage()">التالية ›</button>
             <span class="mushaf-page-num" id="mushaf-page-num">١</span>
@@ -545,5 +547,22 @@
 <script src="script.js"></script>
 <script src="azkar.js"></script>
 <script src="cloud.js"></script>
+  <!-- ورقة الآية: تفسير ومعنى واستماع -->
+  <div class="ayah-sheet" id="ayah-sheet" style="display:none" onclick="if(event.target===this)closeAyahSheet()">
+    <div class="ayah-sheet-card">
+      <div class="ayah-sheet-head">
+        <span id="ayah-sheet-title">الآية</span>
+        <button class="ayah-sheet-close" onclick="closeAyahSheet()">✕</button>
+      </div>
+      <div class="ayah-sheet-actions">
+        <button class="ayah-chip" onclick="ayahSheetTafsir('muyassar')">الميسّر</button>
+        <button class="ayah-chip" onclick="ayahSheetTafsir('mukhtasar')">المختصر</button>
+        <button class="ayah-chip" onclick="ayahSheetTafsir('gharib')">معاني الكلمات</button>
+        <button class="ayah-chip ayah-chip-audio" onclick="ayahSheetListen()">🔊 استماع</button>
+        <button class="ayah-chip" onclick="ayahSheetBooks()">📚 كتب أخرى</button>
+      </div>
+      <div class="ayah-sheet-body" id="ayah-sheet-body"></div>
+    </div>
+  </div>
 </body>
 </html>

@@ -899,30 +899,34 @@ function copyZkrText(itemId) {
 }
 
 // =============================================
-// 8. المحاضرات الصوتية (18 محاضرة)
+// 8. المحاضرات الصوتية — تفسير الشيخ محمد متولي الشعراوي (صوت مسموع)
+// المصدر: أرشيف الإنترنت (archive.org) — كل الروابط متحقق منها وشغالة
 // =============================================
+const LECTURES_AUDIO_BASE = 'https://archive.org/download/Khwater.El-Sharawy.Fi.Tafsir.EL-Quran-Karim-Up-By-mUSLEm/';
+
 const lecturesData = [
-    // الشعراوي
-    { title: "تفسير سورة الفاتحة", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/001.mp3" },
-    { title: "تفسير سورة البقرة (الجزء 1)", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/002.mp3" },
-    { title: "تفسير سورة آل عمران", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/003.mp3" },
-    { title: "تفسير سورة النساء", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/004.mp3" },
-    { title: "تفسير سورة الكهف", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/018.mp3" },
-    { title: "تفسير سورة يس", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/036.mp3" },
-    { title: "تفسير سورة الرحمن", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/055.mp3" },
-    { title: "تفسير سورة الملك", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/067.mp3" },
-    { title: "تفسير سورة الإخلاص والمعوذتين", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: "https://server8.mp3quran.net/afs/112.mp3" },
-  
-    // الحويني
-    { title: "مدرسة الحياة - الحلقة 1", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/001.mp3" },
-    { title: "مدرسة الحياة - الحلقة 2", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/002.mp3" },
-    { title: "مدرسة الحياة - الحلقة 3", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/003.mp3" },
-    { title: "وقال المحدث - الحلقة 1", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/004.mp3" },
-    { title: "وقال المحدث - الحلقة 2", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/005.mp3" },
-    { title: "وقفات مع سورة يوسف", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/012.mp3" },
-    { title: "أسباب عافية الأمة", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/015.mp3" },
-    { title: "لماذا تخلف التمكين للمسلمين؟", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/018.mp3" },
-    { title: "العبودية - محاضرة كاملة", sheikh: "الشيخ أبو إسحاق الحويني", audioUrl: "https://server6.mp3quran.net/qtm/020.mp3" }
+    { title: "مقدمة التفسير", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "000_Intro.mp3" },
+    { title: "تفسير سورة الفاتحة", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "001_Al-Fatihah.mp3" },
+    { title: "تفسير سورة يوسف", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "012_Yusuf.mp3" },
+    { title: "تفسير سورة الحجر", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "015_Al-Hijr.mp3" },
+    { title: "تفسير سورة الكهف", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "018_Al-Kahf.mp3" },
+    { title: "تفسير سورة مريم", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "019_Maryam.mp3" },
+    { title: "تفسير سورة النور", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "024_An-Nur.mp3" },
+    { title: "تفسير سورة النمل", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "027_An-Naml.mp3" },
+    { title: "تفسير سورة السجدة", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "032_As-Sajdah.mp3" },
+    { title: "تفسير سورة فاطر", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "035_Fatir.mp3" },
+    { title: "تفسير سورة يس", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "036_Ya-Sen.mp3" },
+    { title: "تفسير سورة الصافات", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "037_As-Saffat.mp3" },
+    { title: "تفسير سورة ص", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "038_Sad.mp3" },
+    { title: "تفسير سورة الشورى", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "042_Ash-Shura.mp3" },
+    { title: "تفسير سورة الزخرف", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "043_Az-Zukhruf.mp3" },
+    { title: "تفسير سورة الدخان", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "044_Ad-Dukhan.mp3" },
+    { title: "تفسير سورة الجاثية", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "045_Al-Jathiya.mp3" },
+    { title: "تفسير سورة الأحقاف", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "046_Al-Ahqaf.mp3" },
+    { title: "تفسير سورة محمد", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "047_Muhammad.mp3" },
+    { title: "تفسير سورة الفتح", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "048_Al-Fath.mp3" },
+    { title: "تفسير سورة الحجرات", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "049_Al-Hujurat.mp3" },
+    { title: "تفسير سورة ق", sheikh: "الشيخ محمد متولي الشعراوي", audioUrl: LECTURES_AUDIO_BASE + "050_Qaf.mp3" },
   ];
   
   function renderLecturesList() {

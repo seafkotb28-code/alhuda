@@ -7,6 +7,12 @@
 // التهيئة وتسجيل الـ Service Worker
 // =============================================
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    let alhudaSwRefreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (alhudaSwRefreshing) return;
+      alhudaSwRefreshing = true;
+      location.reload();
+    });
     window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').then((reg) => {
       // لو في نسخة جديدة من الموقع، حدّثها
@@ -375,6 +381,68 @@ const surahNames = [
   
   function filterSurahs(val) { renderSurahGrid(val.trim()); }
   
+  // =============================================
+  // عرض المصحف - صفحات مصحف التجويد الملون (604 صفحة)
+  // =============================================
+  const MUSHAF_IMG_BASE = 'https://cdn.jsdelivr.net/gh/jahedev/tajweed-quran-pages@master/hafs/tajweed-';
+  const SURAH_START_PAGE = [1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312, 322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467, 477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549, 551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585, 586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599, 600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604];
+  const PAGE_JUZ = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30];
+  const PAGE_SURAH = [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 19, 19, 19, 19, 19, 19, 19, 19, 20, 20, 20, 20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21, 21, 21, 21, 21, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 23, 23, 23, 23, 23, 23, 23, 23, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 26, 26, 26, 26, 26, 26, 27, 27, 27, 27, 27, 27, 27, 27, 27, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29, 29, 29, 30, 30, 30, 30, 30, 30, 31, 31, 31, 31, 32, 32, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 34, 34, 34, 34, 34, 34, 34, 35, 35, 35, 35, 35, 35, 36, 36, 36, 36, 36, 37, 37, 37, 37, 37, 37, 37, 38, 38, 38, 38, 38, 38, 39, 39, 39, 39, 39, 39, 39, 39, 39, 40, 40, 40, 40, 40, 40, 40, 40, 40, 41, 41, 41, 41, 41, 41, 42, 42, 42, 42, 42, 42, 42, 43, 43, 43, 43, 43, 43, 44, 44, 44, 45, 45, 45, 45, 46, 46, 46, 46, 47, 47, 47, 47, 48, 48, 48, 48, 48, 49, 49, 50, 50, 50, 51, 51, 51, 52, 52, 53, 53, 53, 54, 54, 54, 55, 55, 55, 56, 56, 56, 57, 57, 57, 57, 58, 58, 58, 58, 59, 59, 59, 60, 60, 60, 61, 62, 62, 63, 64, 64, 65, 65, 66, 66, 67, 67, 67, 68, 68, 69, 69, 70, 70, 71, 72, 72, 73, 73, 74, 74, 75, 76, 76, 77, 78, 78, 79, 80, 81, 82, 83, 83, 85, 86, 87, 89, 89, 91, 92, 95, 97, 98, 100, 103, 106, 109, 112];
+  const JUZ_ORDINALS = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
+  let mushafPage = 1;
+  let surahViewMode = 'mushaf';
+
+  function toArabicDigits(n) { return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
+  function mushafImgUrl(p) { return MUSHAF_IMG_BASE + String(p).padStart(3, '0') + '.jpg'; }
+
+  function renderMushafPage() {
+    const img = document.getElementById('mushaf-page-img');
+    if (!img) return;
+    img.src = mushafImgUrl(mushafPage);
+    const sIdx = PAGE_SURAH[mushafPage - 1] || currentSurahNum;
+    const surahLabel = document.getElementById('mushaf-surah-label');
+    if (surahLabel) surahLabel.innerText = 'سورة ' + (surahNames[sIdx - 1] || currentSurahName);
+    const juzLabel = document.getElementById('mushaf-juz-label');
+    if (juzLabel) juzLabel.innerText = 'الجزء ' + JUZ_ORDINALS[(PAGE_JUZ[mushafPage - 1] || 1) - 1];
+    const numEl = document.getElementById('mushaf-page-num');
+    if (numEl) numEl.innerText = toArabicDigits(mushafPage);
+  }
+
+  window.mushafNextPage = function () { triggerVibration(); if (mushafPage < 604) { mushafPage++; renderMushafPage(); } };
+  window.mushafPrevPage = function () { triggerVibration(); if (mushafPage > 1) { mushafPage--; renderMushafPage(); } };
+
+  window.setSurahViewMode = function (mode) {
+    surahViewMode = mode;
+    const mushafView = document.getElementById('mushaf-view');
+    const textContent = document.getElementById('surah-text-content');
+    const inlineTgl = document.getElementById('inline-tafsir-toggle');
+    const hint = document.getElementById('surah-hint-bar');
+    const btnM = document.getElementById('view-mode-mushaf');
+    const btnT = document.getElementById('view-mode-tafsir');
+    if (btnM) btnM.classList.toggle('active', mode === 'mushaf');
+    if (btnT) btnT.classList.toggle('active', mode === 'tafsir');
+    if (mushafView) mushafView.style.display = mode === 'mushaf' ? 'block' : 'none';
+    if (textContent) textContent.style.display = mode === 'tafsir' ? 'block' : 'none';
+    if (inlineTgl) inlineTgl.style.display = mode === 'tafsir' ? '' : 'none';
+    if (hint) hint.innerText = mode === 'mushaf'
+      ? '💡 اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى 📖 التفسير بالآيات لعرض التفسير تحت كل آية'
+      : '💡 تحت كل آية تجد الميسّر والمختصر ومعاني الكلمات، و🔊 للاستماع للآية';
+  };
+
+  // تقليب صفحات المصحف بالسحب على الموبايل
+  document.addEventListener('touchstart', function (e) {
+    if (surahViewMode !== 'mushaf') return;
+    if (!e.target.closest || !e.target.closest('#mushaf-view')) return;
+    window.__mushafTouchX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (window.__mushafTouchX === undefined) return;
+    const dx = e.changedTouches[0].clientX - window.__mushafTouchX;
+    window.__mushafTouchX = undefined;
+    if (Math.abs(dx) < 60) return;
+    if (dx < 0) window.mushafNextPage(); else window.mushafPrevPage();
+  }, { passive: true });
+
   async function openSurah(id, name) {
     currentSurahNum = id;
     currentSurahName = name;
@@ -389,6 +457,9 @@ const surahNames = [
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateAudioSource();
+    mushafPage = SURAH_START_PAGE[id - 1] || 1;
+    renderMushafPage();
+    setSurahViewMode('mushaf');
   
     const textDisplay = document.getElementById('surah-text-content');
     textDisplay.innerText = "جاري تحميل الآيات المباركة...";
@@ -445,7 +516,8 @@ const surahNames = [
       husr: `https://server13.mp3quran.net/husr/${formattedNum}.mp3`,
       minsh: `https://server10.mp3quran.net/minsh/${formattedNum}.mp3`,
       basit: `https://server7.mp3quran.net/basit/${formattedNum}.mp3`,
-      dossari: `https://server11.mp3quran.net/yasser/${formattedNum}.mp3`
+      dossari: `https://server11.mp3quran.net/yasser/${formattedNum}.mp3`,
+      ajbr: `https://cdn.mp3quran.net/audio/ali-jaber/r1/${formattedNum}.mp3`
     };
   
     const audioPlayer = document.getElementById('main-audio-player');
@@ -634,7 +706,12 @@ const surahNames = [
       jalalayn: 'ar-tafsir-al-jalalayn',
       mukhtasar: 'ar-tafsir-al-mukhtasar',
       wasit: 'ar-tafsir-al-wasit',
-      gharib: 'al-muyassar-fi-al-gharib'
+      gharib: 'al-muyassar-fi-al-gharib',
+      ibnkathir: 'ar-tafsir-ibn-kathir',
+      tabari: 'ar-tafsir-al-tabari',
+      baghawi: 'ar-tafsir-al-baghawi',
+      thaalibi: 'ar-tafsir-al-tha-alibi',
+      jamiwajiz: 'ar-tafsir-al-jami-al-wajiz'
     };
     const slug = slugMap[source] || 'ar-tafsir-muyassar';
     const url = `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/${slug}/${currentSurahNum}/${selectedAyahForTafsir}.json`;

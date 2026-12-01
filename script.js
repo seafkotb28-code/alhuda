@@ -378,6 +378,9 @@ const surahNames = [
   async function openSurah(id, name) {
     currentSurahNum = id;
     currentSurahName = name;
+    inlineTafsirOn = false;
+    const inlineTgl = document.getElementById('inline-tafsir-toggle');
+    if (inlineTgl) inlineTgl.classList.remove('active');
   
     document.getElementById('surah-list-container').style.display = 'none';
     document.getElementById('surah-reading-container').style.display = 'block';
@@ -402,11 +405,19 @@ const surahNames = [
       data.data.ayahs.forEach(a => {
         let text = a.text;
         if (id !== 1 && id !== 9) text = text.replace("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "");
-        
-        const words = text.split(' ');
-        let wordSpans = words.map(w => `<span class="quran-word-span" onclick="playWordMeaning('${w}')">${w}</span>`).join(' ');
-  
-        surahHtml += `${wordSpans} <span class="ayah-num-badge" onclick="openTafsirModal(${id}, ${a.numberInSurah})" title="انقر للتفسير والاستماع">﴿${a.numberInSurah}﴾</span> `;
+
+        surahHtml += `
+          <div class="ayah-card" id="ayah-card-${id}-${a.numberInSurah}">
+            <div class="ayah-card-text">${text} <span class="ayah-num-badge">﴿${a.numberInSurah}﴾</span></div>
+            <div class="ayah-card-actions">
+              <button class="ayah-chip" onclick="toggleAyahTafsir(${id}, ${a.numberInSurah}, 'muyassar')">الميسّر</button>
+              <button class="ayah-chip" onclick="toggleAyahTafsir(${id}, ${a.numberInSurah}, 'mukhtasar')">المختصر</button>
+              <button class="ayah-chip" onclick="toggleAyahTafsir(${id}, ${a.numberInSurah}, 'gharib')">معاني الكلمات</button>
+              <button class="ayah-chip ayah-chip-audio" onclick="playAyahAudio(${id}, ${a.numberInSurah})">🔊 استماع</button>
+              <button class="ayah-chip" onclick="openTafsirModal(${id}, ${a.numberInSurah})">كتب أخرى</button>
+            </div>
+            <div class="ayah-tafsir-panel" id="tafsir-panel-${id}-${a.numberInSurah}" style="display:none"></div>
+          </div>`;
       });
   
       textDisplay.innerHTML = surahHtml;
@@ -505,6 +516,102 @@ const surahNames = [
     });
   }
   
+  // =============================================
+  // تفسير داخل صفحة القراءة (بشكل تطبيق وحي)
+  // الميسّر + المختصر + معاني الكلمات تحت كل آية
+  // =============================================
+  const TAFSIR_BOOKS = {
+    muyassar:  { slug: 'ar-tafsir-muyassar',       name: 'التفسير الميسّر' },
+    mukhtasar: { slug: 'ar-tafsir-al-mukhtasar',   name: 'المختصر في التفسير' },
+    gharib:    { slug: 'al-muyassar-fi-al-gharib', name: 'معاني الكلمات' }
+  };
+  const tafsirSurahCache = {};
+  let inlineTafsirOn = false;
+
+  async function loadSurahTafsir(surahNum, bookKey) {
+    const book = TAFSIR_BOOKS[bookKey];
+    if (!book) return null;
+    tafsirSurahCache[surahNum] = tafsirSurahCache[surahNum] || {};
+    if (tafsirSurahCache[surahNum][bookKey]) return tafsirSurahCache[surahNum][bookKey];
+    const res = await fetch(`https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/${book.slug}/${surahNum}.json`);
+    if (!res.ok) throw new Error('tafsir fetch failed');
+    const rows = await res.json();
+    const map = {};
+    (Array.isArray(rows) ? rows : []).forEach(r => { map[String(r.ayah)] = r.text; });
+    tafsirSurahCache[surahNum][bookKey] = map;
+    return map;
+  }
+
+  function ensureTafsirSection(panel, surahNum, ayahNum, bookKey, text) {
+    const secId = `tp-${surahNum}-${ayahNum}-${bookKey}`;
+    let sec = document.getElementById(secId);
+    if (!sec) {
+      sec = document.createElement('div');
+      sec.id = secId;
+      sec.className = 'tafsir-block';
+      sec.innerHTML = `<div class="tafsir-block-title">${TAFSIR_BOOKS[bookKey].name}</div><div class="tafsir-block-text"></div>`;
+      panel.appendChild(sec);
+    }
+    if (text !== undefined) sec.querySelector('.tafsir-block-text').innerText = text;
+    return sec;
+  }
+
+  window.toggleAyahTafsir = async function (surahNum, ayahNum, bookKey) {
+    triggerVibration();
+    const panel = document.getElementById(`tafsir-panel-${surahNum}-${ayahNum}`);
+    if (!panel) return;
+    const secId = `tp-${surahNum}-${ayahNum}-${bookKey}`;
+    let sec = document.getElementById(secId);
+    if (sec && sec.dataset.loaded === '1') {
+      sec.style.display = sec.style.display === 'none' ? 'block' : 'none';
+    } else {
+      if (!sec) sec = ensureTafsirSection(panel, surahNum, ayahNum, bookKey, 'جاري تحميل التفسير...');
+      sec.style.display = 'block';
+      try {
+        const map = await loadSurahTafsir(surahNum, bookKey);
+        const txt = (map && map[String(ayahNum)]) || 'لا يوجد تفسير لهذه الآية في هذا الكتاب.';
+        sec.querySelector('.tafsir-block-text').innerText = txt;
+        sec.dataset.loaded = '1';
+      } catch (e) {
+        sec.querySelector('.tafsir-block-text').innerText = 'تعذر تحميل التفسير، تحقق من الاتصال بالإنترنت.';
+      }
+    }
+    const anyVisible = [...panel.querySelectorAll('.tafsir-block')].some(el => el.style.display !== 'none');
+    panel.style.display = anyVisible ? 'block' : 'none';
+  };
+
+  window.toggleInlineTafsir = async function (btn) {
+    triggerVibration();
+    inlineTafsirOn = !inlineTafsirOn;
+    if (btn) btn.classList.toggle('active', inlineTafsirOn);
+    if (!inlineTafsirOn) {
+      document.querySelectorAll('.ayah-tafsir-panel').forEach(p => {
+        p.style.display = 'none';
+        p.querySelectorAll('.tafsir-block').forEach(b => { b.style.display = 'none'; });
+      });
+      return;
+    }
+    const sn = currentSurahNum;
+    if (btn) btn.innerText = '⏳ جاري تحميل التفسير...';
+    try {
+      await Promise.all([loadSurahTafsir(sn, 'muyassar'), loadSurahTafsir(sn, 'mukhtasar')]);
+    } catch (e) { /* نكمل باللي اتحمّل */ }
+    if (btn) btn.innerText = '📖 التفسير تحت الآيات (الميسّر + المختصر)';
+    document.querySelectorAll('.ayah-card').forEach(card => {
+      const ayahNum = card.id.split('-').pop();
+      const panel = document.getElementById(`tafsir-panel-${sn}-${ayahNum}`);
+      if (!panel) return;
+      ['muyassar', 'mukhtasar'].forEach(bookKey => {
+        const map = (tafsirSurahCache[sn] || {})[bookKey] || {};
+        const txt = map[String(ayahNum)] || 'لا يوجد تفسير لهذه الآية في هذا الكتاب.';
+        const sec = ensureTafsirSection(panel, sn, ayahNum, bookKey, txt);
+        sec.dataset.loaded = '1';
+        sec.style.display = 'block';
+      });
+      panel.style.display = 'block';
+    });
+  };
+
   function openTafsirModal(surahNum, ayahNum) {
     selectedAyahForTafsir = ayahNum;
     document.getElementById('tafsir-verse-title').innerText = `تفسير سورة ${currentSurahName} - الآية (${ayahNum})`;

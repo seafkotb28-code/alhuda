@@ -1890,3 +1890,74 @@ body.azkar-reader-open { overflow: hidden; }
 [data-theme="dark"] .progress-bar-fill { background: var(--primary-color); }
 .top-bar-actions { gap: 5px; }
 .top-bar-actions .icon-btn-sm { padding: 4px 8px; }
+
+
+/* ====== قراءة القرآن بشكل وحي: بطاقة لكل آية والتفسير تحتها ====== */
+.surah-tools-bar { display: flex; justify-content: flex-start; margin-bottom: 8px; }
+
+.inline-tafsir-toggle {
+  border: 1px solid rgba(53, 196, 138, 0.4);
+  background: rgba(53, 196, 138, 0.08);
+  color: var(--primary-color);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.inline-tafsir-toggle.active { background: var(--primary-color); color: #05281c; }
+
+.ayah-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 14px 12px;
+  margin: 0 0 12px;
+}
+
+.ayah-card-text {
+  font-family: 'Amiri Quran', 'Cairo', serif;
+  font-size: 1.35rem;
+  line-height: 2.15;
+  text-align: right;
+}
+
+.ayah-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ayah-chip {
+  border: 1px solid rgba(53, 196, 138, 0.35);
+  background: rgba(53, 196, 138, 0.07);
+  color: var(--primary-color);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.ayah-chip:active { transform: scale(0.95); }
+.ayah-chip-audio {
+  border-color: rgba(212, 175, 106, 0.4);
+  background: rgba(212, 175, 106, 0.08);
+  color: var(--accent-gold);
+}
+
+.ayah-tafsir-panel { margin-top: 10px; }
+
+.tafsir-block {
+  border-right: 3px solid var(--primary-color);
+  background: rgba(53, 196, 138, 0.05);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.tafsir-block-title { font-size: 0.78rem; font-weight: 800; color: var(--primary-color); margin-bottom: 4px; }
+.tafsir-block-text { font-size: 0.88rem; line-height: 1.95; color: #dfe9e4; white-space: pre-line; }

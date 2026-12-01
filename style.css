@@ -1972,3 +1972,30 @@ body.azkar-reader-open { overflow: hidden; }
 .mushaf-nav-btn { background: rgba(31,58,46,0.55); color: #d4af37; border: 1px solid #2a4437; border-radius: 10px; padding: 6px 14px; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
 .mushaf-nav-btn:active { background: var(--primary-color); color: #05281c; }
 .mushaf-page-num { color: #c9a84c; font-weight: bold; font-size: 1.05rem; min-width: 40px; text-align: center; }
+
+/* ===== صفحة المصحف النصية (تجويد ملون، خلفية سوداء) ===== */
+.mushaf-text-page { background: #000; padding: 14px 16px 18px; min-height: 420px; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.55rem; line-height: 2.15; color: #f3ecd9; text-align: justify; direction: rtl; border-radius: 0; user-select: none; }
+.mushaf-loading { color: #c9a84c; text-align: center; font-size: 1rem; padding: 40px 0; font-family: inherit; }
+.mushaf-surah-banner { text-align: center; color: #d4af37; border: 1.5px solid #8a6d2b; border-radius: 12px; padding: 4px 10px; margin: 8px 0 4px; font-size: 1.25rem; background: rgba(212,175,55,0.07); }
+.mushaf-bismillah { text-align: center; color: #e8d9a8; margin: 6px 0 2px; font-size: 1.5rem; }
+.mush-ayah { cursor: pointer; border-radius: 6px; transition: background 0.15s; }
+.mush-ayah:active, .mush-ayah:hover { background: rgba(212,175,55,0.14); }
+.mushaf-text-page span.end, .mushaf-text-page .end { color: #d4af37; font-size: 0.85em; border: 1px solid #8a6d2b; border-radius: 50%; padding: 0 5px; margin: 0 2px; display: inline-block; line-height: 1.7; }
+/* ألوان التجويد */
+.mushaf-text-page tajweed.ham_wasl, .mushaf-text-page tajweed.slnt, .mushaf-text-page tajweed.silent, .mushaf-text-page tajweed.laam_shamsiyah { color: #8a8a8a; }
+.mushaf-text-page tajweed.madda_normal { color: #5f8bff; }
+.mushaf-text-page tajweed.madda_permissible { color: #4a6cff; }
+.mushaf-text-page tajweed.madda_necessary, .mushaf-text-page tajweed.madda_obligatory { color: #3457ff; }
+.mushaf-text-page tajweed.qalaqah { color: #ff4d4d; }
+.mushaf-text-page tajweed.ikhfa, .mushaf-text-page tajweed.ikhfa_shafawi { color: #d35fd6; }
+.mushaf-text-page tajweed.iqlab { color: #26bffd; }
+.mushaf-text-page tajweed.idgham_ghunnah, .mushaf-text-page tajweed.idgham_shafawi, .mushaf-text-page tajweed.idgham_mutajanisayn, .mushaf-text-page tajweed.idgham_mutaqaribayn { color: #2ecc40; }
+.mushaf-text-page tajweed.idgham_wo_ghunnah { color: #7ac74f; }
+/* ورقة الآية */
+.ayah-sheet { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: flex-end; justify-content: center; z-index: 1200; }
+.ayah-sheet-card { background: #0d1512; border: 1px solid #22332a; border-bottom: none; border-radius: 18px 18px 0 0; width: 100%; max-width: 520px; max-height: 75vh; overflow-y: auto; padding: 14px 16px 22px; }
+.ayah-sheet-head { display: flex; justify-content: space-between; align-items: center; color: #d4af37; font-weight: bold; margin-bottom: 10px; }
+.ayah-sheet-close { background: none; border: none; color: #9db0a6; font-size: 1.2rem; cursor: pointer; }
+.ayah-sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+.ayah-sheet-body { color: #e8f0ec; font-size: 0.98rem; line-height: 1.9; }
+.sheet-book-title { color: #d4af37; font-weight: bold; margin-bottom: 6px; border-right: 3px solid #d4af37; padding-right: 8px; }

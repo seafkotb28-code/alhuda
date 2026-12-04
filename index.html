@@ -306,16 +306,14 @@
       <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div class="qibla-container">
-      <div class="compass-wrapper">
-        <div class="compass-dial" id="compass-dial">
-          <div class="compass-needle" id="compass-needle"></div>
-          <div class="kaaba-icon">[[i:kaaba]]</div>
-        </div>
+      <div class="compass-wrapper" id="compass-wrapper">
+        <div class="compass-rose" id="compass-rose"></div>
+        <div class="compass-center"><span class="compass-center-dot"></span></div>
       </div>
-      <div class="qibla-details">
-        <div class="qibla-angle-text" id="qibla-angle-text">جاري تحديد زاوية القبلة...</div>
-        <button class="play-btn-custom" style="width: auto; padding: 8px 18px;" onclick="initQiblaCompass()">تحديث بوصلة القبلة [[i:refresh]]</button>
-      </div>
+      <div class="qibla-angle-text" id="qibla-angle-text">جاري تحديد زاوية القبلة...</div>
+      <div class="qibla-state" id="qibla-state"></div>
+      <div class="qibla-hint" id="qibla-hint">حرّك الهاتف على شكل رقم ٨ لمعايرة البوصلة</div>
+      <button class="play-btn-custom" id="qibla-start-btn" style="width: auto; padding: 9px 20px;" onclick="initQiblaCompass()">تشغيل البوصلة [[i:compass]]</button>
     </div>
   </div>
 

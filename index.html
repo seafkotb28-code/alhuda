@@ -242,12 +242,10 @@
 
       <div class="surah-reader-box">
         <div class="surah-tools-bar">
-          <button class="view-mode-btn active" id="view-mode-mushaf" onclick="setSurahViewMode('mushaf')">[[i:kaaba]] المصحف</button>
-          <button class="view-mode-btn" id="view-mode-tafsir" onclick="setSurahViewMode('tafsir')">[[i:book]] التفسير بالآيات</button>
-          <button class="inline-tafsir-toggle" id="inline-tafsir-toggle" onclick="toggleInlineTafsir(this)" style="display:none">[[i:book]] التفسير تحت الآيات (الميسّر + المختصر)</button>
+          <button class="inline-tafsir-toggle" id="inline-tafsir-toggle" onclick="toggleInlineTafsir(this)">[[i:book]] التفسير تحت الآيات (الميسّر + المختصر)</button>
         </div>
-        <div class="surah-hint-bar" id="surah-hint-bar">[[i:info]] اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى [[i:book]] التفسير بالآيات لعرض التفسير تحت كل آية</div>
-        <div class="mushaf-view" id="mushaf-view">
+        <div class="surah-hint-bar" id="surah-hint-bar">[[i:info]] اضغط على أي آية للاستماع أو لقراءة تفسيرها، واضغط على علامة الحفظ لحفظ الآية</div>
+        <div class="mushaf-view" id="mushaf-view" style="display:none">
           <div class="mushaf-top-bar">
             <span id="mushaf-juz-label">الجزء الأول</span>
             <span id="mushaf-surah-label">سورة الفاتحة</span>

@@ -415,43 +415,155 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // =============================================
   // 5. اتجاه القبلة
   // =============================================
-  function renderQiblaUI() {
-    const angleDisplay = document.getElementById('qibla-angle-text');
-    const dial = document.getElementById('compass-dial');
-    if (!angleDisplay || !dial) return;
-  
-    const cachedCoords = JSON.parse(localStorage.getItem('alhoda-user-coords') || 'null');
-    if (cachedCoords) {
-      calculateQiblaAngle(cachedCoords.lat, cachedCoords.lng, angleDisplay, dial);
-    } else {
-      angleDisplay.innerText = "يرجى تفعيل الموقع مرة واحدة لحساب القبلة بدقة";
+  var KAABA = { lat: 21.4224779, lng: 39.8251832 };
+  var qiblaBearingDeg = null;
+  var compassHeading = null;
+  var compassBound = false;
+  var compassAligned = false;
+
+  function qiblaBearing(lat, lng) {
+    var toRad = Math.PI / 180;
+    var p1 = lat * toRad, p2 = KAABA.lat * toRad;
+    var dl = (KAABA.lng - lng) * toRad;
+    var y = Math.sin(dl) * Math.cos(p2);
+    var x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+
+  function buildCompassRose() {
+    var rose = document.getElementById('compass-rose');
+    if (!rose || rose.getAttribute('data-built')) return;
+    var html = '';
+    for (var i = 0; i < 72; i++) {
+      var cls = 'cpt-tick';
+      if (i % 18 === 0) cls += ' major';
+      else if (i % 6 === 0) cls += ' mid';
+      html += '<span class="' + cls + '" style="transform: rotate(' + (i * 5) + 'deg)"></span>';
+    }
+    html += '<span class="cpt-card cpt-n">ش</span>';
+    html += '<span class="cpt-card cpt-e">ق</span>';
+    html += '<span class="cpt-card cpt-s">ج</span>';
+    html += '<span class="cpt-card cpt-w">غ</span>';
+    html += '<span class="qibla-mark" id="qibla-mark"><span class="qibla-mark-ico">[[i:kaaba]]</span></span>';
+    rose.innerHTML = html;
+    rose.setAttribute('data-built', '1');
+  }
+
+  function paintCompass() {
+    buildCompassRose();
+    var rose = document.getElementById('compass-rose');
+    var mark = document.getElementById('qibla-mark');
+    var angleText = document.getElementById('qibla-angle-text');
+    var stateEl = document.getElementById('qibla-state');
+    var wrap = document.getElementById('compass-wrapper');
+    if (!rose || !mark) return;
+
+    var hasHeading = compassHeading !== null && !isNaN(compassHeading);
+    if (qiblaBearingDeg !== null) {
+      mark.style.transform = 'rotate(' + qiblaBearingDeg.toFixed(1) + 'deg)';
+    }
+    rose.style.transform = 'rotate(' + (hasHeading ? (-compassHeading).toFixed(1) : 0) + 'deg)';
+
+    var diff = qiblaBearingDeg === null ? null : ((qiblaBearingDeg - (hasHeading ? compassHeading : 0) + 540) % 360) - 180;
+    compassAligned = diff !== null && Math.abs(diff) <= 5;
+    if (wrap) wrap.classList.toggle('aligned', compassAligned);
+
+    if (angleText) {
+      if (qiblaBearingDeg === null) {
+        angleText.innerHTML = '[[i:pin]] نحتاج موقعك لحساب اتجاه القبلة';
+      } else if (hasHeading) {
+        angleText.innerHTML = '[[i:compass]] القبلة ' + Math.round(qiblaBearingDeg) + '° · اتجاه هاتفك ' + Math.round(compassHeading) + '°';
+      } else {
+        angleText.innerHTML = '[[i:compass]] زاوية القبلة من الشمال: ' + Math.round(qiblaBearingDeg) + '°';
+      }
+    }
+    if (stateEl) {
+      if (compassAligned) {
+        stateEl.className = 'qibla-state aligned';
+        stateEl.textContent = 'أنت في اتجاه القبلة';
+      } else if (hasHeading && qiblaBearingDeg !== null) {
+        stateEl.className = 'qibla-state';
+        stateEl.textContent = 'لفّ الهاتف حتى تصطف علامة الكعبة مع أعلى الشاشة';
+      } else {
+        stateEl.className = 'qibla-state muted';
+        stateEl.textContent = 'البوصلة المغناطيسية غير متاحة على هذا الجهاز — استخدم الزاوية من الشمال';
+      }
     }
   }
-  
+
+  function onCompassOrientation(e) {
+    var h = null;
+    if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+      h = e.webkitCompassHeading;
+    } else if (e.absolute === true && typeof e.alpha === 'number' && !isNaN(e.alpha)) {
+      h = (360 - e.alpha) % 360;
+    }
+    if (h === null) return;
+    compassHeading = h;
+    paintCompass();
+  }
+
+  function bindCompassSensors() {
+    if (compassBound) return;
+    compassBound = true;
+    if (window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientationabsolute', onCompassOrientation, true);
+      window.addEventListener('deviceorientation', onCompassOrientation, true);
+    }
+  }
+
+  function renderQiblaUI() {
+    buildCompassRose();
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem('alhoda-user-coords') || 'null'); } catch (e) {}
+    if (cached && typeof cached.lat === 'number') {
+      qiblaBearingDeg = qiblaBearing(cached.lat, cached.lng);
+    }
+    paintCompass();
+  }
+
   function initQiblaCompass() {
-    const angleDisplay = document.getElementById('qibla-angle-text');
-    const dial = document.getElementById('compass-dial');
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(pos => {
-      const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    buildCompassRose();
+    var stateEl = document.getElementById('qibla-state');
+    function afterLocation() {
+      if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') {
+        window.DeviceOrientationEvent.requestPermission().then(function (res) {
+          if (res === 'granted') bindCompassSensors();
+          else if (stateEl) { stateEl.className = 'qibla-state muted'; stateEl.textContent = 'لم يُسمح بالوصول لحساسات الحركة — فعّلها من إعدادات المتصفح'; }
+        }).catch(function () {
+          if (stateEl) { stateEl.className = 'qibla-state muted'; stateEl.textContent = 'لم يُسمح بالوصول لحساسات الحركة — فعّلها من إعدادات المتصفح'; }
+        });
+      } else {
+        bindCompassSensors();
+      }
+      setTimeout(paintCompass, 700);
+    }
+    if (!navigator.geolocation) {
+      if (stateEl) stateEl.textContent = 'المتصفح لا يدعم تحديد الموقع';
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       localStorage.setItem('alhoda-user-coords', JSON.stringify(coords));
-      calculateQiblaAngle(coords.lat, coords.lng, angleDisplay, dial);
-    });
+      qiblaBearingDeg = qiblaBearing(coords.lat, coords.lng);
+      paintCompass();
+      afterLocation();
+    }, function () {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem('alhoda-user-coords') || 'null'); } catch (e) {}
+      if (cached && typeof cached.lat === 'number') {
+        qiblaBearingDeg = qiblaBearing(cached.lat, cached.lng);
+        paintCompass();
+      } else if (stateEl) {
+        stateEl.className = 'qibla-state muted';
+        stateEl.textContent = 'لم نتمكن من قراءة موقعك — اسمح بالوصول للموقع ثم أعد المحاولة';
+      }
+      afterLocation();
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 600000 });
   }
-  
-  function calculateQiblaAngle(lat, lng, angleDisplay, dial) {
-    const kaabaLat = 21.4225 * Math.PI / 180;
-    const kaabaLng = 39.8262 * Math.PI / 180;
-    const myLat = lat * Math.PI / 180;
-    const myLng = lng * Math.PI / 180;
-  
-    const y = Math.sin(kaabaLng - myLng);
-    const x = Math.cos(myLat) * Math.tan(kaabaLat) - Math.sin(myLat) * Math.cos(kaabaLng - myLng);
-    let qiblaAngle = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-  
-    if (angleDisplay) angleDisplay.innerText = `زاوية القبلة بالنسبة للشمال: ${Math.round(qiblaAngle)}°`;
-    if (dial) dial.style.transform = `rotate(${qiblaAngle}deg)`;
-  }
+
+  try { window.qiblaBearing = qiblaBearing; } catch (e) {}
+  try { window.__setCompassHeading = function (h) { compassHeading = h; paintCompass(); }; } catch (e) {}
 
   // =============================================
 // 6. القرآن الكريم + صوت ياسر الدوسري + صوت الآية

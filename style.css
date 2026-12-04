@@ -1862,7 +1862,7 @@ body.azkar-reader-open { overflow: hidden; }
   left: 12px;
   right: 12px;
   bottom: calc(10px + env(safe-area-inset-bottom));
-  height: 64px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1880,7 +1880,7 @@ body.azkar-reader-open { overflow: hidden; }
 .bottom-nav button {
   flex: 1 1 0;
   min-width: 0;
-  height: 52px;
+  height: 58px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1900,7 +1900,7 @@ body.azkar-reader-open { overflow: hidden; }
 }
 
 .bottom-nav button .bn-ico { font-size: 1.12rem; line-height: 1.15; }
-.bottom-nav button .bn-lbl { white-space: nowrap; overflow: visible; text-overflow: clip; max-width: 100%; line-height: 1.45; padding-bottom: 1px; }
+.bottom-nav button .bn-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; line-height: 1.7; display: block; }
 
 .bottom-nav button.active-bottom {
   background: rgba(53, 196, 138, 0.16);

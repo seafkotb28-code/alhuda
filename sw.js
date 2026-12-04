@@ -2,7 +2,7 @@
 // الهدى — Service Worker
 // تخزين ملفات الموقع للعمل أوفلاين + تحديث تلقائي للنسخ
 // =============================================
-const CACHE_VERSION = 'alhuda-v8';
+const CACHE_VERSION = 'alhuda-v9';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -12,6 +12,7 @@ const SHELL_ASSETS = [
   './style.css',
   './script.js',
   './azkar.js',
+  './features.js',
   './cloud.js',
   './manifest.json',
   './icon.svg'

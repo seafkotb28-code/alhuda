@@ -32,16 +32,16 @@
   <div class="top-date-bar">
     <div id="date-display">جاري تحميل التاريخ...</div>
     <div class="top-bar-actions">
-      <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-btn" title="تغيير الوضع">🌙</button>
-      <button class="icon-btn-sm" onclick="openHistory()" title="سجلي">📊 سجلي</button>
+      <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-btn" title="تغيير الوضع">[[i:moon]]</button>
+      <button class="icon-btn-sm" onclick="openHistory()" title="سجلي">[[i:chart]] سجلي</button>
       <div id="auth-status-container">
-        <button class="auth-btn-sm" onclick="openAuthModal()">🔑 دخول</button>
+        <button class="auth-btn-sm" onclick="openAuthModal()">[[i:key]] دخول</button>
       </div>
     </div>
   </div>
 
   <header>
-    <div class="logo" onclick="showSection('home')">الهدى <span style="font-size:1.15rem; color:var(--accent-gold);">✨</span></div>
+    <div class="logo" onclick="showSection('home')">الهدى</div>
     <nav>
       <a onclick="showSection('home')" id="nav-home" class="active">الرئيسية</a>
       <a onclick="showSection('quran')" id="nav-quran">القرآن الكريم</a>
@@ -62,27 +62,27 @@
         <div class="home-greeting-title" id="user-greeting">السلام عليكم ورحمة الله</div>
         <div class="home-greeting-subtitle">رفيقك اليومي للذكر والقرآن</div>
       </div>
-      <div class="location-chip" id="location-display">📍 موقعك المعتمد</div>
+      <div class="location-chip" id="location-display">[[i:pin]] موقعك المعتمد</div>
     </div>
 
     <div id="resume-reading-banner" class="resume-banner" style="display:none;" onclick="resumeLastRead()">
       <div class="resume-info">
-        <span>📖 واصل القراءة من حيث توقفت:</span>
+        <span>[[i:book]] واصل القراءة من حيث توقفت:</span>
         <strong id="resume-surah-text">سورة البقرة</strong>
       </div>
-      <button class="resume-btn">متابعة ↩️</button>
+      <button class="resume-btn">متابعة [[i:corner-up-left]]</button>
     </div>
 
     <div class="reminders-row">
       <div class="reminder-card salawat-card" onclick="triggerSalawatAudio()">
-        <div class="reminder-icon">✨</div>
+        <div class="reminder-icon">[[i:sparkle]]</div>
         <div class="reminder-text">
           <strong>الصلاة على النبي ﷺ</strong>
           <span>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</span>
         </div>
       </div>
       <div class="reminder-card palestine-card" onclick="triggerPalestineDuaa()">
-        <div class="reminder-icon">🇵🇸</div>
+        <div class="reminder-icon">[[i:flag]]</div>
         <div class="reminder-text">
           <strong>دعاء فلسطين لليوم</strong>
           <span id="palestine-duaa-text">اللهم كن لإخواننا في فلسطين عوناً ونصيراً</span>
@@ -92,7 +92,7 @@
 
     <div class="progress-dashboard-card">
       <div class="progress-header">
-        <span>📊 إنجازك اليومي</span>
+        <span>[[i:chart]] إنجازك اليومي</span>
         <span id="overall-progress-text">0%</span>
       </div>
       <div class="progress-bar-container">
@@ -114,27 +114,27 @@
       </div>
     </div>
 
-    <button class="notification-btn" onclick="requestNotificationPermission()">🔔 تفعيل إشعارات الذكر والدعاء اليومي</button>
+    <button class="notification-btn" onclick="requestNotificationPermission()">[[i:bell]] تفعيل إشعارات الذكر والدعاء اليومي</button>
 
     <div class="daily-name-card">
-      <div class="daily-name-title">✨ اسم الله الحسنى لليوم</div>
+      <div class="daily-name-title"> اسم الله الحسنى لليوم</div>
       <div class="daily-name-header" id="allah-name-display">جاري التحميل...</div>
       <div class="daily-name-desc" id="allah-name-desc">...</div>
     </div>
 
     <div class="daily-verse-card">
-      <div class="daily-verse-title">📖 آية اليوم</div>
+      <div class="daily-verse-title">[[i:book]] آية اليوم</div>
       <div class="daily-verse-text" id="daily-verse-content">«فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ»</div>
     </div>
 
     <div class="daily-verse-card" style="border-right-color: var(--primary-color);">
-      <div class="daily-verse-title" style="color: var(--primary-color);">📜 حديث اليوم النبوي</div>
+      <div class="daily-verse-title" style="color: var(--primary-color);">[[i:scroll]] حديث اليوم النبوي</div>
       <div class="daily-verse-text" id="daily-hadith-content" style="font-size:0.95rem; color:var(--text-main);">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ...»</div>
     </div>
 
     <div class="prayer-banner">
       <div class="prayer-header">
-        <div class="prayer-title">🕌 مواقيت الصلاة والأذان</div>
+        <div class="prayer-title">[[i:mosque]] مواقيت الصلاة والأذان</div>
         <div class="next-prayer" id="next-prayer-text">جاري جلب المواقيت...</div>
       </div>
       <div class="prayer-times-grid">
@@ -147,7 +147,7 @@
       </div>
       
       <div class="azan-settings-row">
-        <label for="azan-voice-select">🔊 صوت الأذان المفضّل:</label>
+        <label for="azan-voice-select">[[i:volume]] صوت الأذان المفضّل:</label>
         <select id="azan-voice-select" onchange="changeAzanVoice(this.value)">
           <option value="makkah">أذان الحرم المكي الشريف</option>
           <option value="madinah">أذان الحرم المدني الشريف</option>
@@ -163,31 +163,31 @@
 
     <div class="cards-grid">
       <div class="card" onclick="showSection('quran')">
-        <div class="card-icon">📖</div>
+        <div class="card-icon">[[i:book]]</div>
         <div class="card-text"><div class="card-title">القرآن الكريم</div><div class="card-desc">قراءة، استماع، وتفسير بالآية والكلمة</div></div>
       </div>
       <div class="card" onclick="showSection('azkar')">
-        <div class="card-icon">☀️</div>
+        <div class="card-icon">[[i:sun]]</div>
         <div class="card-title">الأذكار المترتبة الـ 5</div>
         <div class="card-desc">الصباح والمساء والنوم والصلاة والاستيقاظ</div>
       </div>
       <div class="card" onclick="showSection('qibla')">
-        <div class="card-icon">🧭</div>
+        <div class="card-icon">[[i:compass]]</div>
         <div class="card-title">اتجاه القبلة</div>
         <div class="card-desc">بوصلة الكعبة المشرفة التفاعلية</div>
       </div>
       <div class="card" onclick="showSection('community')">
-        <div class="card-icon">👥</div>
+        <div class="card-icon">[[i:users]]</div>
         <div class="card-title">المجتمع الأونلاين</div>
         <div class="card-desc">مجموعات وتواصل ومشاركة منشورات وصور</div>
       </div>
       <div class="card" onclick="showSection('lectures')">
-        <div class="card-icon">🎙️</div>
+        <div class="card-icon">[[i:mic]]</div>
         <div class="card-title">المحاضرات الصوتية</div>
         <div class="card-desc">تفسير الشيخ الشعراوي كامل — استماع مباشر</div>
       </div>
       <div class="card" onclick="showSection('tasbeeh')">
-        <div class="card-icon">📿</div>
+        <div class="card-icon">[[i:tasbeeh]]</div>
         <div class="card-title">التسبيح والسبحة</div>
         <div class="card-desc">عداد ذكي مع اهتزاز وحفظ التقدم</div>
       </div>
@@ -197,21 +197,21 @@
   <!-- صفحة القرآن الكريم -->
   <div id="view-quran" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title" id="quran-header-title">📖 المصحف الشريف</h2>
-      <button class="back-btn" onclick="backToSurahList()" id="quran-back-btn" style="display:none;">قائمة السور ↩</button>
+      <h2 class="section-title" id="quran-header-title">[[i:book]] المصحف الشريف</h2>
+      <button class="back-btn" onclick="backToSurahList()" id="quran-back-btn" style="display:none;">قائمة السور [[i:corner-up-left]]</button>
     </div>
 
     <div class="quran-goal-box" id="quran-goal-box">
-      <span>🎯 الورد اليومي (صفحات):</span>
+      <span>[[i:target]] الورد اليومي (صفحات):</span>
       <input type="number" id="daily-quran-goal-input" min="1" max="604" value="5" onchange="updateQuranGoal(this.value)">
-      <button onclick="logQuranPageRead()" class="goal-btn">تم قراءة صفحة (+1) 📖</button>
+      <button onclick="logQuranPageRead()" class="goal-btn">تم قراءة صفحة (+1) [[i:book]]</button>
     </div>
 
     <div id="surah-reading-container" style="display: none;">
       <div class="audio-player-box">
         <div class="quran-player-header">
           <label for="reciter-select">اختر القارئ المفضّل:</label>
-          <button class="bookmark-btn" onclick="bookmarkCurrentSurah()">حفظ موضع القراءة 🔖</button>
+          <button class="bookmark-btn" onclick="bookmarkCurrentSurah()">حفظ موضع القراءة [[i:bookmark]]</button>
         </div>
         <select id="reciter-select" class="reciter-select-box" onchange="changeReciter()">
           <option value="lhdan">الشيخ محمد اللحيدان</option>
@@ -227,7 +227,7 @@
 
         <div style="margin: 6px 0;">
           <select id="sleep-timer-select" class="timer-select-box" onchange="setSleepTimer(this.value)">
-            <option value="0">⏱️ مؤقت النوم (مغلق)</option>
+            <option value="0">[[i:timer]] مؤقت النوم (مغلق)</option>
             <option value="15">بعد 15 دقيقة</option>
             <option value="30">بعد 30 دقيقة</option>
             <option value="60">بعد ساعة كاملة</option>
@@ -242,11 +242,11 @@
 
       <div class="surah-reader-box">
         <div class="surah-tools-bar">
-          <button class="view-mode-btn active" id="view-mode-mushaf" onclick="setSurahViewMode('mushaf')">🕋 المصحف</button>
-          <button class="view-mode-btn" id="view-mode-tafsir" onclick="setSurahViewMode('tafsir')">📖 التفسير بالآيات</button>
-          <button class="inline-tafsir-toggle" id="inline-tafsir-toggle" onclick="toggleInlineTafsir(this)" style="display:none">📖 التفسير تحت الآيات (الميسّر + المختصر)</button>
+          <button class="view-mode-btn active" id="view-mode-mushaf" onclick="setSurahViewMode('mushaf')">[[i:kaaba]] المصحف</button>
+          <button class="view-mode-btn" id="view-mode-tafsir" onclick="setSurahViewMode('tafsir')">[[i:book]] التفسير بالآيات</button>
+          <button class="inline-tafsir-toggle" id="inline-tafsir-toggle" onclick="toggleInlineTafsir(this)" style="display:none">[[i:book]] التفسير تحت الآيات (الميسّر + المختصر)</button>
         </div>
-        <div class="surah-hint-bar" id="surah-hint-bar">💡 اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى 📖 التفسير بالآيات لعرض التفسير تحت كل آية</div>
+        <div class="surah-hint-bar" id="surah-hint-bar">[[i:info]] اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى [[i:book]] التفسير بالآيات لعرض التفسير تحت كل آية</div>
         <div class="mushaf-view" id="mushaf-view">
           <div class="mushaf-top-bar">
             <span id="mushaf-juz-label">الجزء الأول</span>
@@ -265,7 +265,7 @@
 
     <div id="surah-list-container">
       <div class="search-box-container">
-        <input type="search" id="surah-search-input" placeholder="🔍 ابحث باسم السورة هنا..." oninput="filterSurahs(this.value)">
+        <input type="search" id="surah-search-input" placeholder="ابحث باسم السورة هنا..." oninput="filterSurahs(this.value)">
       </div>
       <div class="quran-grid" id="quran-surah-list"></div>
     </div>
@@ -274,7 +274,7 @@
   <!-- صفحة الأذكار (محدّثة) -->
   <div id="view-azkar" class="view-section">
     <div class="azkar-page-header">
-      <button class="azkar-header-back" onclick="showSection('home')" aria-label="رجوع">→</button>
+      <button class="azkar-header-back" onclick="showSection('home')" aria-label="رجوع">[[i:arrow-right]]</button>
       <h2 class="azkar-header-title">أذكار المسلم</h2>
       <button class="azkar-header-plus" onclick="openMoreSheet()" aria-label="المزيد">＋</button>
     </div>
@@ -286,7 +286,7 @@
     <div id="azkar-detail-container" style="display: none;">
       <div class="section-header-bar" style="margin-bottom: 8px;">
         <h3 class="section-title" id="azkar-detail-title">أذكار الصباح</h3>
-        <button class="back-btn" onclick="showAzkarCategories()">↩ الفئات</button>
+        <button class="back-btn" onclick="showAzkarCategories()">[[i:corner-up-left]] الفئات</button>
       </div>
       <div class="azkar-overall-progress-card">
         <div class="azkar-progress-info">
@@ -304,19 +304,19 @@
   <!-- صفحة اتجاه القبلة -->
   <div id="view-qibla" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title">🧭 اتجاه القبلة الكريمة</h2>
-      <button class="back-btn" onclick="showSection('home')">رجوع ↩</button>
+      <h2 class="section-title">[[i:compass]] اتجاه القبلة الكريمة</h2>
+      <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div class="qibla-container">
       <div class="compass-wrapper">
         <div class="compass-dial" id="compass-dial">
           <div class="compass-needle" id="compass-needle"></div>
-          <div class="kaaba-icon">🕋</div>
+          <div class="kaaba-icon">[[i:kaaba]]</div>
         </div>
       </div>
       <div class="qibla-details">
         <div class="qibla-angle-text" id="qibla-angle-text">جاري تحديد زاوية القبلة...</div>
-        <button class="play-btn-custom" style="width: auto; padding: 8px 18px;" onclick="initQiblaCompass()">تحديث بوصلة القبلة 🔄</button>
+        <button class="play-btn-custom" style="width: auto; padding: 8px 18px;" onclick="initQiblaCompass()">تحديث بوصلة القبلة [[i:refresh]]</button>
       </div>
     </div>
   </div>
@@ -324,8 +324,8 @@
   <!-- صفحة المجتمع -->
   <div id="view-community" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title">👥 مجتمع الهدى الإيماني</h2>
-      <button class="back-btn" onclick="showSection('home')">رجوع ↩</button>
+      <h2 class="section-title">[[i:users]] مجتمع الهدى الإيماني</h2>
+      <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div id="cloud-status-bar" class="cloud-status-bar" style="display:none;"></div>
     <div id="community-auth-banner" class="community-auth-banner">
@@ -333,23 +333,23 @@
         <strong>سجّل دخول بجوجل</strong>
         <span>عشان تشارك في المجتمع، وتشوف مجموعات التسبيح، ويتحفظ تقدمك في حسابك.</span>
       </div>
-      <button class="google-auth-btn compact" onclick="openAuthModal()">🔑 دخول بجوجل</button>
+      <button class="google-auth-btn compact" onclick="openAuthModal()">[[i:key]] دخول بجوجل</button>
     </div>
     <div class="community-header-actions">
-      <button class="create-post-btn" id="create-post-btn" onclick="openCreatePostModal()">✍️ إضافة منشور جديد</button>
-      <button class="create-group-btn" id="create-group-btn-top" onclick="openCreateGroupModal()">➕ إنشاء مجموعة جديدة</button>
+      <button class="create-post-btn" id="create-post-btn" onclick="openCreatePostModal()">[[i:pen]] إضافة منشور جديد</button>
+      <button class="create-group-btn" id="create-group-btn-top" onclick="openCreateGroupModal()">[[i:plus]] إنشاء مجموعة جديدة</button>
     </div>
-    <div class="community-section-label">📿 مجموعات التسبيح المشترك</div>
+    <div class="community-section-label">[[i:tasbeeh]] مجموعات التسبيح المشترك</div>
     <div class="groups-horizontal-list" id="community-groups-list"></div>
-    <div class="community-section-label">🗞️ منشورات المجتمع</div>
+    <div class="community-section-label">[[i:layers]] منشورات المجتمع</div>
     <div class="community-feed" id="community-feed-container"></div>
   </div>
 
   <!-- صفحة المحاضرات -->
   <div id="view-lectures" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title">🎙️ الدروس والمحاضرات الصوتية</h2>
-      <button class="back-btn" onclick="showSection('home')">رجوع ↩</button>
+      <h2 class="section-title">[[i:mic]] الدروس والمحاضرات الصوتية</h2>
+      <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div class="lecture-inapp-player">
       <div class="lecture-now-playing" id="lecture-now-title">اختر محاضرة للاستماع المباشر</div>
@@ -361,8 +361,8 @@
   <!-- صفحة الأحاديث -->
   <div id="view-hadith" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title">📜 أحاديث نبوية صحيحة</h2>
-      <button class="back-btn" onclick="showSection('home')">رجوع ↩</button>
+      <h2 class="section-title">[[i:scroll]] أحاديث نبوية صحيحة</h2>
+      <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div class="hadith-list" id="hadith-container"></div>
   </div>
@@ -370,8 +370,8 @@
   <!-- صفحة معلومات -->
   <div id="view-info" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title">💡 معلومات وتنبيهات إيمانية قيمة</h2>
-      <button class="back-btn" onclick="showSection('home')">رجوع ↩</button>
+      <h2 class="section-title">[[i:info]] معلومات وتنبيهات إيمانية قيمة</h2>
+      <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div class="info-list" id="info-container"></div>
   </div>
@@ -379,8 +379,8 @@
   <!-- صفحة التسبيح -->
   <div id="view-tasbeeh" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title">📿 السبحة الإلكترونية</h2>
-      <button class="back-btn" onclick="showSection('home')">رجوع ↩</button>
+      <h2 class="section-title">[[i:tasbeeh]] السبحة الإلكترونية</h2>
+      <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div class="tasbeeh-container">
       <select class="tasbeeh-select" id="tasbeeh-select-box" onchange="changeTasbeehPhrase()">
@@ -393,14 +393,14 @@
       <div class="tasbeeh-counter-display" id="tasbeeh-count">0</div>
       <button class="tasbeeh-btn" onclick="countTasbeeh()">سبّح</button>
       <br>
-      <button class="reset-btn" onclick="resetTasbeeh()">تصفير العداد 🔄</button>
+      <button class="reset-btn" onclick="resetTasbeeh()">تصفير العداد [[i:refresh]]</button>
     </div>
   </div>
 
   <!-- نافذة التفسير -->
   <div id="tafsir-modal" class="modal-overlay" style="display:none;">
     <div class="modal-card tafsir-modal-card">
-      <button class="modal-close" onclick="closeTafsirModal()">✕</button>
+      <button class="modal-close" onclick="closeTafsirModal()">[[i:x]]</button>
       <h3 id="tafsir-verse-title">تفسير الآية</h3>
       <div class="tafsir-source-selector">
         <label>اختر الكتاب:</label>
@@ -425,22 +425,22 @@
   <!-- نافذة إضافة منشور -->
   <div id="post-modal" class="modal-overlay" style="display:none;">
     <div class="modal-card">
-      <button class="modal-close" onclick="closeCreatePostModal()">✕</button>
+      <button class="modal-close" onclick="closeCreatePostModal()">[[i:x]]</button>
       <h3>مشاركة منشور جديد</h3>
       <textarea id="post-text-input" placeholder="اكتب فائدة إيمانية أو دعاء هنا..."></textarea>
       <div class="post-img-upload-box">
-        <label for="post-image-input" class="upload-lbl">📷 إضافة صورة مع المنشور</label>
+        <label for="post-image-input" class="upload-lbl">[[i:camera]] إضافة صورة مع المنشور</label>
         <input type="file" id="post-image-input" accept="image/*" onchange="previewPostImage(event)">
         <img id="post-img-preview" style="display:none; max-width:100%; border-radius:8px; margin-top:8px;">
       </div>
-      <button class="phone-send-btn" id="post-submit-btn" onclick="submitCommunityPost()" style="margin-top:10px;">نشر الآن 🚀</button>
+      <button class="phone-send-btn" id="post-submit-btn" onclick="submitCommunityPost()" style="margin-top:10px;">نشر الآن [[i:send]]</button>
     </div>
   </div>
 
   <!-- نافذة تسجيل الدخول -->
   <div id="auth-modal" class="modal-overlay" style="display:none;">
     <div class="modal-card">
-      <button class="modal-close" onclick="closeAuthModal()">✕</button>
+      <button class="modal-close" onclick="closeAuthModal()">[[i:x]]</button>
       <h3>تسجيل الدخول / إنشاء حساب</h3>
       <p style="font-size: 0.85rem; color: var(--text-muted);">حفظ تقدمك ووردك اليومي عبر الأجهزة</p>
       
@@ -454,7 +454,7 @@
       <div id="phone-auth-section">
         <input type="tel" id="phone-number-input" placeholder="+201234567890 (مع رمز الدولة)">
         <div id="recaptcha-container"></div>
-        <button class="phone-send-btn" onclick="sendOTP()">إرسال كود التحقق 📲</button>
+        <button class="phone-send-btn" onclick="sendOTP()">إرسال كود التحقق [[i:smartphone]]</button>
 
         <div id="otp-section" style="display:none; margin-top:10px;">
           <input type="text" id="otp-code-input" placeholder="أدخل كود التحقق">
@@ -467,8 +467,8 @@
   <!-- صفحة سجلي (سجل النشاط) -->
   <div id="view-history" class="view-section">
     <div class="section-header-bar">
-      <h2 class="section-title">📊 سجلي</h2>
-      <button class="back-btn" onclick="showSection('home')">رجوع ↩</button>
+      <h2 class="section-title">[[i:chart]] سجلي</h2>
+      <button class="back-btn" onclick="showSection('home')">رجوع [[i:corner-up-left]]</button>
     </div>
     <div id="history-body"></div>
   </div>
@@ -476,30 +476,21 @@
   <!-- نافذة إنشاء مجموعة -->
   <div id="create-group-modal" class="modal-overlay" style="display:none;">
     <div class="modal-card">
-      <button class="modal-close" onclick="closeCreateGroupModal()">✕</button>
+      <button class="modal-close" onclick="closeCreateGroupModal()">[[i:x]]</button>
       <h3>مجموعة تسبيح جديدة</h3>
       <p class="modal-hint">اعمل مجموعة وابعت اللينك لأصحابك، والتسبيح بيتجمع عندكم كله في عداد واحد.</p>
       <label class="field-label">اسم المجموعة</label>
       <input type="text" id="group-name-input" maxlength="60" placeholder="مثال: ختمة أصحاب المسجد">
-      <label class="field-label">الرمز</label>
-      <select id="group-emoji-select" class="tasbeeh-select">
-        <option value="📿">📿 سبحة</option>
-        <option value="🌱">🌱 حفظ</option>
-        <option value="☀️">☀️ أذكار</option>
-        <option value="📖">📖 قرآن</option>
-        <option value="🕌">🕌 مسجد</option>
-        <option value="🤝">🤝 أصحاب</option>
-      </select>
       <label class="field-label">الذكر</label>
       <input type="text" id="group-phrase-input" maxlength="80" placeholder="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ">
-      <button class="phone-send-btn" id="create-group-btn" onclick="createGroup()" style="margin-top:12px;">إنشاء المجموعة 🚀</button>
+      <button class="phone-send-btn" id="create-group-btn" onclick="createGroup()" style="margin-top:12px;">إنشاء المجموعة [[i:send]]</button>
     </div>
   </div>
 
   <!-- نافذة المجموعة -->
   <div id="group-modal" class="modal-overlay" style="display:none;">
     <div class="modal-card group-modal-card">
-      <button class="modal-close" onclick="closeGroupModal()">✕</button>
+      <button class="modal-close" onclick="closeGroupModal()">[[i:x]]</button>
       <h3 id="group-modal-title">مجموعة</h3>
       <div class="group-phrase-box" id="group-phrase">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
       <div class="group-total-box">
@@ -511,22 +502,22 @@
         <span>مساهمتك: <b id="group-my-count" data-value="0">0</b></span>
       </div>
       <button class="tasbeeh-btn group-tap" id="group-tap-btn" onclick="groupTasbeehTap()">سبّح</button>
-      <button class="reset-btn" id="group-join-btn" onclick="joinGroup()">➕ انضم للمجموعة</button>
+      <button class="reset-btn" id="group-join-btn" onclick="joinGroup()">[[i:plus]] انضم للمجموعة</button>
     </div>
   </div>
 
   <!-- ورقة المزيد -->
   <div id="more-sheet" class="modal-overlay" style="display:none;">
     <div class="modal-card">
-      <button class="modal-close" onclick="closeMoreSheet()">✕</button>
+      <button class="modal-close" onclick="closeMoreSheet()">[[i:x]]</button>
       <h3>المزيد</h3>
       <div class="more-sheet-grid">
-        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('tasbeeh')"><span>📿</span>التسبيح</button>
-        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('qibla')"><span>🧭</span>القبلة</button>
-        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('lectures')"><span>🎙️</span>المحاضرات</button>
-        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('hadith')"><span>📜</span>الأحاديث</button>
-        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('info')"><span>💡</span>معلومات</button>
-        <button class="more-sheet-item" onclick="closeMoreSheet(); openHistory()"><span>📊</span>سجلي</button>
+        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('tasbeeh')"><span>[[i:tasbeeh]]</span>التسبيح</button>
+        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('qibla')"><span>[[i:compass]]</span>القبلة</button>
+        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('lectures')"><span>[[i:mic]]</span>المحاضرات</button>
+        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('hadith')"><span>[[i:scroll]]</span>الأحاديث</button>
+        <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('info')"><span>[[i:info]]</span>معلومات</button>
+        <button class="more-sheet-item" onclick="closeMoreSheet(); openHistory()"><span>[[i:chart]]</span>سجلي</button>
       </div>
     </div>
   </div>
@@ -535,31 +526,32 @@
 
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-    <button type="button" class="active-bottom" data-section="home" onclick="showSection('home')"><span>⌂</span>الرئيسية</button>
-    <button type="button" data-section="quran" onclick="showSection('quran')"><span>📖</span>القرآن</button>
-    <button type="button" class="bn-center" data-section="azkar" onclick="showSection('azkar')"><span class="bn-ico">📿</span>الأذكار</button>
-    <button type="button" data-section="community" onclick="showSection('community')"><span>👥</span>المجتمع</button>
-    <button type="button" onclick="openMoreSheet()"><span>⋯</span>المزيد</button>
+    <button type="button" class="active-bottom" data-section="home" onclick="showSection('home')"><span class="bn-ico">[[i:home]]</span><span class="bn-lbl">أذكاري</span></button>
+    <button type="button" data-section="community" onclick="showSection('community')"><span class="bn-ico">[[i:users]]</span><span class="bn-lbl">رسائل أذكاري</span></button>
+    <button type="button" data-section="quran" onclick="showSection('quran')"><span class="bn-ico">[[i:book]]</span><span class="bn-lbl">قرآن</span></button>
+    <button type="button" data-section="azkar" onclick="showSection('azkar')"><span class="bn-ico">[[i:tasbeeh]]</span><span class="bn-lbl">أذكار المسلم</span></button>
+    <button type="button" onclick="openMoreSheet()"><span class="bn-ico">⋯</span><span class="bn-lbl">المزيد</span></button>
   </nav>
 
 </div>
 
 <script src="script.js"></script>
 <script src="azkar.js"></script>
+<script src="features.js"></script>
 <script src="cloud.js"></script>
   <!-- ورقة الآية: تفسير ومعنى واستماع -->
   <div class="ayah-sheet" id="ayah-sheet" style="display:none" onclick="if(event.target===this)closeAyahSheet()">
     <div class="ayah-sheet-card">
       <div class="ayah-sheet-head">
         <span id="ayah-sheet-title">الآية</span>
-        <button class="ayah-sheet-close" onclick="closeAyahSheet()">✕</button>
+        <button class="ayah-sheet-close" onclick="closeAyahSheet()">[[i:x]]</button>
       </div>
       <div class="ayah-sheet-actions">
         <button class="ayah-chip" onclick="ayahSheetTafsir('muyassar')">الميسّر</button>
         <button class="ayah-chip" onclick="ayahSheetTafsir('mukhtasar')">المختصر</button>
         <button class="ayah-chip" onclick="ayahSheetTafsir('gharib')">معاني الكلمات</button>
-        <button class="ayah-chip ayah-chip-audio" onclick="ayahSheetListen()">🔊 استماع</button>
-        <button class="ayah-chip" onclick="ayahSheetBooks()">📚 كتب أخرى</button>
+        <button class="ayah-chip ayah-chip-audio" onclick="ayahSheetListen()">[[i:volume]] استماع</button>
+        <button class="ayah-chip" onclick="ayahSheetBooks()">[[i:book-open]] كتب أخرى</button>
       </div>
       <div class="ayah-sheet-body" id="ayah-sheet-body"></div>
     </div>

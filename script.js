@@ -6,6 +6,117 @@
 // =============================================
 // التهيئة وتسجيل الـ Service Worker
 // =============================================
+// =============================================
+// نظام الأيقونات الخطية (SVG) بدل الإيموجي
+// =============================================
+var ICO = {
+  sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>',
+  moon: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  'book-open': '<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  bell: '<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><path d="M12 1.8a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0v-8a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3.2M8 22.2h8"/></svg>',
+  compass: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M16.2 7.8l-2.1 6.4-6.4 2.1 2.1-6.4z"/></svg>',
+  users: '<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+  chart: '<svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>',
+  key: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5l-2 2M13.4 10.6a5.2 5.2 0 1 1-7.4 7.4 5.2 5.2 0 0 1 7.4-7.4zm0 0l2.6-2.6m0 0l2.5 2.5L21.5 7l-2.5-2.5"/></svg>',
+  logout: '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  comment: '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 3.6 8.5 8.4 8.4 0 0 1 12 0.1h.5A8.4 8.4 0 0 1 21 8.5z"/></svg>',
+  clipboard: '<svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24"><path d="M22 4.5v5.5h-5.5M2 19.5V14h5.5"/><path d="M4.2 9.2a8.6 8.6 0 0 1 14.1-3.2L22 10M2 14l3.7 4a8.6 8.6 0 0 0 14.1-3.2"/></svg>',
+  reset: '<svg viewBox="0 0 24 24"><path d="M2 4.5v5.5h5.5"/><path d="M4.6 14.8a8.6 8.6 0 1 0 2-9.3L2 10"/></svg>',
+  volume: '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2M15.5 8.5a5 5 0 0 1 0 7"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 6.5V12l3.6 2"/></svg>',
+  bed: '<svg viewBox="0 0 24 24"><path d="M2 20v-9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9M2 16h20M6 9V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V9"/></svg>',
+  sunrise: '<svg viewBox="0 0 24 24"><path d="M16.5 17.5a4.5 4.5 0 0 0-9 0M12 2.5v6M4.2 9.8l1.5 1.5M19.8 9.8l-1.5 1.5M1.5 17.5h2M20.5 17.5h2M2.5 21.5h19M8.5 5.5l3.5-3 3.5 3"/></svg>',
+  mosque: '<svg viewBox="0 0 24 24"><path d="M4 21v-7.5a8 8 0 0 1 16 0V21"/><path d="M12 2.5v2.2M9 21v-4a3 3 0 0 1 6 0v4M2 21h20"/></svg>',
+  kaaba: '<svg viewBox="0 0 24 24"><path d="M12 2.2l9 4.6v10.4l-9 4.6-9-4.6V6.8z"/><path d="M12 11.6l9-4.6M12 11.6v10.2M12 11.6L3 7"/></svg>',
+  tasbeeh: '<svg viewBox="0 0 24 24"><circle cx="12" cy="3.6" r="1.8"/><circle cx="18.4" cy="7.4" r="1.8"/><circle cx="19.6" cy="14.4" r="1.8"/><circle cx="14.6" cy="19.8" r="1.8"/><circle cx="7.6" cy="19.2" r="1.8"/><circle cx="4.4" cy="13.2" r="1.8"/><circle cx="6.6" cy="6.8" r="1.8"/></svg>',
+  home: '<svg viewBox="0 0 24 24"><path d="M3 9.8L12 3l9 6.8V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.1 14.6a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H2.8a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V2.8a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>',
+  shield: '<svg viewBox="0 0 24 24"><path d="M12 21.6s8-4 8-9.8V5.4L12 2.4 4 5.4v6.4c0 5.8 8 9.8 8 9.8z"/></svg>',
+  scroll: '<svg viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M14 2.5v6h6M15.5 13H8.5M15.5 17H8.5M10.5 9H8.5"/></svg>',
+  hands: '<svg viewBox="0 0 24 24"><path d="M7.5 11.5V6.2a1.9 1.9 0 0 1 3.8 0v5M11.3 11.2V4.8a1.9 1.9 0 0 1 3.8 0v6.6M15.1 11.4V7.6a1.9 1.9 0 0 1 3.8 0v8.2a5.6 5.6 0 0 1-5.6 5.6h-1.2a5.6 5.6 0 0 1-4.6-2.4l-3-4.4a1.9 1.9 0 0 1 2.9-2.4l1.9 1.9"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24"><path d="M4 20C4 10.5 10.5 4 20 4c0 9.5-6.5 16-16 16z"/><path d="M4 20c2.5-6.5 6.5-10.5 12.5-12.5"/></svg>',
+  smile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M8 14.2s1.6 2.2 4 2.2 4-2.2 4-2.2M9 9.2h.01M15 9.2h.01"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M20 6.5L9.2 17.3l-5.2-5.2"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  'arrow-right': '<svg viewBox="0 0 24 24"><path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>',
+  'corner-up-left': '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>',
+  layers: '<svg viewBox="0 0 24 24"><path d="M12 2.5L2.5 7.2 12 12l9.5-4.8z"/><path d="M2.5 16.8L12 21.5l9.5-4.7M2.5 12L12 16.8 21.5 12"/></svg>',
+  target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.8"/></svg>',
+  timer: '<svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.6"/><path d="M12 10.2v3.8M9 2.4h6"/></svg>',
+  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M12 16.5V11M12 7.8h.01"/></svg>',
+  search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.6"/><path d="M21 21l-4.4-4.4"/></svg>',
+  pen: '<svg viewBox="0 0 24 24"><path d="M12 20.5h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7.5 18.5l-4 1 1-4z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  camera: '<svg viewBox="0 0 24 24"><path d="M22.5 19a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2h3.7l1.8-2.8h6l1.8 2.8h3.7a2 2 0 0 1 2 2z"/><circle cx="11.5" cy="13.5" r="3.6"/></svg>',
+  send: '<svg viewBox="0 0 24 24"><path d="M21.5 2.5L10.8 13.2M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9z"/></svg>',
+  smartphone: '<svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.2"/><path d="M12 18.2h.01"/></svg>',
+  sprout: '<svg viewBox="0 0 24 24"><path d="M12 21.5V11"/><path d="M12 11C12 6 8.2 3.6 4 3.6c0 5 3.2 7.4 8 7.4z"/><path d="M12 13.2c0-4 3.2-6.2 8-6.2 0 4-3.2 6.2-8 6.2z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M20 10.4c0 6-8 11.6-8 11.6s-8-5.6-8-11.6a8 8 0 1 1 16 0z"/><circle cx="12" cy="10.2" r="2.8"/></svg>',
+  flag: '<svg viewBox="0 0 24 24"><path d="M4.5 21V3.5M4.5 4.2h11l-1.6 3.6 1.6 3.6h-11"/></svg>',
+  sparkle: '<svg viewBox="0 0 24 24"><path d="M12 3.2l2.1 5.4 5.4 2.1-5.4 2.1-2.1 5.4-2.1-5.4L4.5 10.7l5.4-2.1z"/></svg>',
+  stop: '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.2"/></svg>'
+};
+
+var ICO_RE = /\[\[i:([a-z-]+)\]\]/g;
+
+function ico(name) { return ICO[name] || ''; }
+
+function hydrateIcons(root) {
+  var host = root || document.body;
+  if (!host) return;
+  var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null);
+  var jobs = [];
+  var n;
+  while ((n = walker.nextNode())) {
+    if (n.nodeValue && n.nodeValue.indexOf('[[i:') !== -1) jobs.push(n);
+  }
+  for (var j = 0; j < jobs.length; j++) {
+    var node = jobs[j];
+    var txt = node.nodeValue;
+    var frag = document.createDocumentFragment();
+    var last = 0;
+    var m;
+    ICO_RE.lastIndex = 0;
+    while ((m = ICO_RE.exec(txt))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      var span = document.createElement('span');
+      span.className = 'ico';
+      span.innerHTML = ico(m[1]);
+      frag.appendChild(span);
+      last = m.index + m[0].length;
+    }
+    if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+    if (node.parentNode) node.parentNode.replaceChild(frag, node);
+  }
+}
+
+(function () {
+  var pending = false;
+  function scan() { pending = false; try { hydrateIcons(document.body); } catch (e) {} }
+  function schedule() { if (pending) return; pending = true; if (window.requestAnimationFrame) requestAnimationFrame(scan); else setTimeout(scan, 16); }
+  function start() {
+    scan();
+    if (!window.MutationObserver || !document.body) return;
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var mu = muts[i];
+        if (mu.type === 'characterData') {
+          if (mu.target.nodeValue && mu.target.nodeValue.indexOf('[[i:') !== -1) { schedule(); return; }
+        } else if (mu.addedNodes && mu.addedNodes.length) { schedule(); return; }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     let alhudaSwRefreshing = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -60,7 +171,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     const savedTheme = localStorage.getItem('alhoda-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     const btn = document.getElementById('theme-btn');
-    if (btn) btn.innerText = savedTheme === 'dark' ? '☀️' : '🌙';
+    if (btn) btn.innerHTML = savedTheme === 'dark' ? ICO.sun : ICO.moon;
   }
   
   function toggleTheme() {
@@ -69,7 +180,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('alhoda-theme', next);
     const btn = document.getElementById('theme-btn');
-    if (btn) btn.innerText = next === 'dark' ? '☀️' : '🌙';
+    if (btn) btn.innerHTML = next === 'dark' ? ICO.sun : ICO.moon;
     triggerVibration();
   }
   
@@ -185,13 +296,13 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // =============================================
   function triggerSalawatAudio() {
     triggerVibration();
-    alert('✨ اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ');
+    alert(' اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ ﷺ');
   }
   
   function triggerPalestineDuaa() {
     triggerVibration();
     const palText = document.getElementById('palestine-duaa-text')?.textContent || 'اللهم انصر إخواننا في فلسطين';
-    alert(`🇵🇸 ${palText}`);
+    alert(palText);
   }
   
   // =============================================
@@ -268,7 +379,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     updatePrayerDisplay(timings, 'موقعك المعتمد');
   }
   
-  // ⭐ الإصلاح المهم: طلب الموقع مرة واحدة فقط
+  //  الإصلاح المهم: طلب الموقع مرة واحدة فقط
   function loadPrayerTimesForUser() {
     const cached = JSON.parse(localStorage.getItem('alhoda-prayer-times') || 'null');
     if (cached?.date === prayerDateKey()) {
@@ -460,6 +571,27 @@ const surahNames = [
       b.querySelector('.sheet-book-text').innerText = txt;
     } catch (e) { b.innerHTML = '<div class="mushaf-loading">تعذر تحميل التفسير، تحقق من الإنترنت.</div>'; }
   };
+  // فتح تفسير الآية بالضغط على الآية، وحفظ الآية بعلامة
+  window.ayahBlockTap = function (ev, s, a) {
+    if (ev && ev.target && ev.target.closest && ev.target.closest('.ayah-bm')) return;
+    openAyahSheet(s, a);
+  };
+
+  window.toggleAyahBookmark = function (ev, s, a) {
+    if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem('alhoda-ayah-bookmarks') || '{}') || {}; } catch (e) {}
+    const k = s + ':' + a;
+    if (map[k]) delete map[k];
+    else map[k] = { s: s, a: a, at: Date.now() };
+    localStorage.setItem('alhoda-ayah-bookmarks', JSON.stringify(map));
+    if (ev && ev.target && ev.target.closest) {
+      const btn = ev.target.closest('.ayah-bm');
+      if (btn) btn.classList.toggle('on', !!map[k]);
+    }
+    if (typeof triggerVibration === 'function') triggerVibration(30);
+  };
+
   window.ayahSheetListen = function () { playAyahAudio(sheetAyah.s, sheetAyah.a); };
   window.ayahSheetBooks = function () { closeAyahSheet(); openTafsirModal(sheetAyah.s, sheetAyah.a); };
 
@@ -478,10 +610,13 @@ const surahNames = [
     if (btnT) btnT.classList.toggle('active', mode === 'tafsir');
     if (mushafView) mushafView.style.display = mode === 'mushaf' ? 'block' : 'none';
     if (textContent) textContent.style.display = mode === 'tafsir' ? 'block' : 'none';
-    if (inlineTgl) inlineTgl.style.display = mode === 'tafsir' ? '' : 'none';
-    if (hint) hint.innerText = mode === 'mushaf'
-      ? '💡 اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى 📖 التفسير بالآيات لعرض التفسير تحت كل آية'
-      : '💡 تحت كل آية تجد الميسّر والمختصر ومعاني الكلمات، و🔊 للاستماع للآية';
+    if (inlineTgl) inlineTgl.style.display = 'none';
+    if (mode === 'tafsir' && textContent) {
+      setTimeout(function () { try { textContent.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 140);
+    }
+    if (hint) hint.innerHTML = mode === 'mushaf'
+      ? '[[i:info]] اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى [[i:book]] التفسير بالآيات لعرض التفسير تحت كل آية'
+      : '[[i:info]] تحت كل آية تجد الميسّر والمختصر ومعاني الكلمات، و[[i:volume]] للاستماع للآية';
   };
 
   // تقليب صفحات المصحف بالسحب على الموبايل
@@ -508,7 +643,7 @@ const surahNames = [
     document.getElementById('surah-list-container').style.display = 'none';
     document.getElementById('surah-reading-container').style.display = 'block';
     document.getElementById('quran-back-btn').style.display = 'inline-block';
-    document.getElementById('quran-header-title').innerText = `📖 سورة ${name}`;
+    document.getElementById('quran-header-title').innerHTML = `[[i:book]] سورة ${name}`;
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateAudioSource();
@@ -525,24 +660,27 @@ const surahNames = [
       let surahHtml = "";
       
       if (id !== 1 && id !== 9) {
-        surahHtml += `<div style="text-align:center; font-weight:bold; color:var(--primary-color); margin-bottom:15px; font-size:1.6rem;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+        surahHtml += `<div class="quran-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
       }
-  
+
+      let bmMap = {};
+      try { bmMap = JSON.parse(localStorage.getItem('alhoda-ayah-bookmarks') || '{}') || {}; } catch (e) {}
+
       data.data.ayahs.forEach(a => {
         let text = a.text;
-        if (id !== 1 && id !== 9) text = text.replace("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "");
+        if (id !== 1 && id !== 9 && a.numberInSurah === 1) {
+          // شيل البسملة من أول آية (بأي شكل من أشكال الرسم العثماني)
+          const bare = text.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
+          if (bare.indexOf('بسم') === 0) {
+            text = text.replace(/^\S+\s+\S+\s+\S+\s+\S+\s*/, '');
+          }
+        }
+        const marked = bmMap[id + ':' + a.numberInSurah] ? ' on' : '';
 
         surahHtml += `
-          <div class="ayah-card" id="ayah-card-${id}-${a.numberInSurah}">
-            <div class="ayah-card-text">${text} <span class="ayah-num-badge">﴿${a.numberInSurah}﴾</span></div>
-            <div class="ayah-card-actions">
-              <button class="ayah-chip" onclick="toggleAyahTafsir(${id}, ${a.numberInSurah}, 'muyassar')">الميسّر</button>
-              <button class="ayah-chip" onclick="toggleAyahTafsir(${id}, ${a.numberInSurah}, 'mukhtasar')">المختصر</button>
-              <button class="ayah-chip" onclick="toggleAyahTafsir(${id}, ${a.numberInSurah}, 'gharib')">معاني الكلمات</button>
-              <button class="ayah-chip ayah-chip-audio" onclick="playAyahAudio(${id}, ${a.numberInSurah})">🔊 استماع</button>
-              <button class="ayah-chip" onclick="openTafsirModal(${id}, ${a.numberInSurah})">كتب أخرى</button>
-            </div>
-            <div class="ayah-tafsir-panel" id="tafsir-panel-${id}-${a.numberInSurah}" style="display:none"></div>
+          <div class="ayah-block" id="ayah-card-${id}-${a.numberInSurah}" onclick="ayahBlockTap(event, ${id}, ${a.numberInSurah})">
+            <button class="ayah-bm${marked}" type="button" aria-label="حفظ الآية" onclick="toggleAyahBookmark(event, ${id}, ${a.numberInSurah})">[[i:bookmark]]</button>
+            <div class="ayah-block-text">${text}<span class="ayah-rosette">${toArabicDigits(a.numberInSurah)}</span></div>
           </div>`;
       });
   
@@ -552,7 +690,7 @@ const surahNames = [
     }
   }
   
-  // ⭐ سيرفرات القراء (مع إضافة ياسر الدوسري)
+  //  سيرفرات القراء (مع إضافة ياسر الدوسري)
   function updateAudioSource() {
     const formattedNum = String(currentSurahNum).padStart(3, '0');
     const reciterSelect = document.getElementById('reciter-select');
@@ -595,7 +733,7 @@ const surahNames = [
   function bookmarkCurrentSurah() {
     const bookmarkData = { surahNum: currentSurahNum, surahName: currentSurahName };
     localStorage.setItem('alhoda-quran-bookmark', JSON.stringify(bookmarkData));
-    alert(`تم حفظ موضعك في سورة ${currentSurahName} بنجاح! 🔖`);
+    alert(`تم حفظ موضعك في سورة ${currentSurahName} بنجاح!`);
     checkBookmarkUI();
   }
   
@@ -623,7 +761,7 @@ const surahNames = [
     document.getElementById('surah-reading-container').style.display = 'none';
     document.getElementById('surah-list-container').style.display = 'block';
     document.getElementById('quran-back-btn').style.display = 'none';
-    document.getElementById('quran-header-title').innerText = "📖 المصحف الشريف - اختر السورة";
+    document.getElementById('quran-header-title').innerHTML = "[[i:book]] المصحف الشريف - اختر السورة";
   }
   
   function playWordMeaning(word) {
@@ -631,7 +769,7 @@ const surahNames = [
     alert(`الكلمة: "${word}"\nانقر على رقم الآية لعرض التفسير الكامل.`);
   }
   
-  // ⭐ صوت الآية (ياسر الدوسري)
+  //  صوت الآية (ياسر الدوسري)
   function playAyahAudio(surahNum, ayahNum) {
     const audioUrl = `https://github.com/quran-by-verses/yaser-aldosry-128/raw/refs/heads/main/verses/${String(surahNum).padStart(3, '0')}${String(ayahNum).padStart(3, '0')}.mp3`;
     const ayahAudio = new Audio(audioUrl);
@@ -719,11 +857,11 @@ const surahNames = [
       return;
     }
     const sn = currentSurahNum;
-    if (btn) btn.innerText = '⏳ جاري تحميل التفسير...';
+    if (btn) btn.innerHTML = '[[i:clock]] جاري تحميل التفسير...';
     try {
       await Promise.all([loadSurahTafsir(sn, 'muyassar'), loadSurahTafsir(sn, 'mukhtasar')]);
     } catch (e) { /* نكمل باللي اتحمّل */ }
-    if (btn) btn.innerText = '📖 التفسير تحت الآيات (الميسّر + المختصر)';
+    if (btn) btn.innerHTML = '[[i:book]] التفسير تحت الآيات (الميسّر + المختصر)';
     document.querySelectorAll('.ayah-card').forEach(card => {
       const ayahNum = card.id.split('-').pop();
       const panel = document.getElementById(`tafsir-panel-${sn}-${ayahNum}`);
@@ -749,7 +887,7 @@ const surahNames = [
   
   function closeTafsirModal() { document.getElementById('tafsir-modal').style.display = 'none'; }
   
-  // ⭐ التفسير الحقيقي من API
+  //  التفسير الحقيقي من API
   async function loadVerseTafsir() {
     const source = document.getElementById('tafsir-source-select').value;
     const contentBody = document.getElementById('tafsir-content-body');
@@ -795,7 +933,7 @@ const surahNames = [
   const azkarDatabase = {
     morning: {
       title: "أذكار الصباح",
-      icon: "☀️",
+      icon: "[[i:sun]]",
       desc: "تُقال بعد الفجر حتى الشروق",
       items: [
         { text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ", fadhyl: "من قالها حين يصبح أُجير من الجن حتى يمسي", count: 1 },
@@ -814,6 +952,10 @@ const surahNames = [
         { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ", fadhyl: "من أعظم الأذكار وأجرها عظيم", count: 3 },
         { text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ", fadhyl: "دعاء العافية", count: 3 },
         { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ", fadhyl: "حصن من الكفر والفقر وعذاب القبر", count: 3 },
+        { text: "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ", fadhyl: "كان أبو موسى الأشعري يأمر بها ويعلّمها الناس — صحّحها الألباني في صحيح الأدب المفرد", count: 3 },
+        { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ", fadhyl: "كان النبي ﷺ يتعوذ بها — رواه البخاري (٦٣٦٩)", count: 3 },
+        { text: "يَا رَبِّ، لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ، وَلِعَظِيمِ سُلْطَانِكَ", fadhyl: "ذكر حمد — رواه ابن ماجه (٣٨٠١) وضعّفه الألباني", count: 3 },
+        { text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ", fadhyl: "أثر عن أبي الدرداء رضي الله عنه — وضعّفه ابن تيمية في الكلم الطيب", count: 1 },
         { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي", fadhyl: "دعاء شامل للحفظ والعافية", count: 1 },
         { text: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ", fadhyl: "استعاذة جامعة من شرور النفس والشيطان", count: 1 },
         { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", fadhyl: "لم يضره شيء في ذلك اليوم", count: 3 },
@@ -825,7 +967,7 @@ const surahNames = [
     },
     evening: {
       title: "أذكار المساء",
-      icon: "🌙",
+      icon: "[[i:moon]]",
       desc: "تُقال بعد العصر حتى المغرب",
       items: [
         { text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ", fadhyl: "من قالها حين يمسي أُجير من الجن حتى يصبح", count: 1 },
@@ -844,6 +986,10 @@ const surahNames = [
         { text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ", fadhyl: "من أعظم الأذكار وأجرها عظيم", count: 3 },
         { text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ", fadhyl: "دعاء العافية", count: 3 },
         { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ", fadhyl: "حصن من الكفر والفقر وعذاب القبر", count: 3 },
+        { text: "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ", fadhyl: "كان أبو موسى الأشعري يأمر بها ويعلّمها الناس — صحّحها الألباني في صحيح الأدب المفرد", count: 3 },
+        { text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ", fadhyl: "كان النبي ﷺ يتعوذ بها — رواه البخاري (٦٣٦٩)", count: 3 },
+        { text: "يَا رَبِّ، لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ، وَلِعَظِيمِ سُلْطَانِكَ", fadhyl: "ذكر حمد — رواه ابن ماجه (٣٨٠١) وضعّفه الألباني", count: 3 },
+        { text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ", fadhyl: "أثر عن أبي الدرداء رضي الله عنه — وضعّفه ابن تيمية في الكلم الطيب", count: 1 },
       { text: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ", fadhyl: "استعاذة جامعة من شرور النفس والشيطان", count: 1 },
       { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", fadhyl: "لم يضره شيء في تلك الليلة", count: 3 },
       { text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ", fadhyl: "من صلى عليّ حين يصبح وحين يمسي أدركته شفاعتي", count: 10 },
@@ -854,7 +1000,7 @@ const surahNames = [
   },
   sleep: {
     title: "أذكار النوم",
-    icon: "🛌",
+    icon: "[[i:bed]]",
     desc: "تُقال قبل النوم",
     items: [
       { text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", fadhyl: "ذكر عند النوم", count: 1 },
@@ -871,7 +1017,7 @@ const surahNames = [
   },
   prayer: {
     title: "أذكار الصلاة",
-    icon: "🕌",
+    icon: "[[i:mosque]]",
     desc: "أذكار بعد الصلوات المفروضة",
     items: [
       { text: "أَسْتَغْفِرُ اللَّهَ (٣ مرات)", fadhyl: "سنة بعد التسليم", count: 3 },
@@ -888,7 +1034,7 @@ const surahNames = [
   },
   waking: {
     title: "أذكار الاستيقاظ",
-    icon: "🌅",
+    icon: "[[i:sunrise]]",
     desc: "تُقال عند الاستيقاظ من النوم",
     items: [
       { text: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", fadhyl: "ذكر الاستيقاظ", count: 1 },
@@ -901,11 +1047,11 @@ const surahNames = [
   }
 };
 
-// ⭐ متغيرات حالة الأذكار
+//  متغيرات حالة الأذكار
 let currentAzkarCategory = null;
 let azkarProgressMap = JSON.parse(localStorage.getItem('alhoda-azkar-progress') || '{}');
 
-// ⭐ عرض بطاقات الفئات الـ 5
+//  عرض بطاقات الفئات الـ 5
 function showAzkarCategories() {
   const catsContainer = document.getElementById('azkar-categories-container');
   const detailContainer = document.getElementById('azkar-detail-container');
@@ -928,7 +1074,7 @@ function showAzkarCategories() {
   });
 }
 
-// ⭐ فتح فئة معينة
+//  فتح فئة معينة
 function openAzkarCategory(catKey) {
   currentAzkarCategory = catKey;
   const cat = azkarDatabase[catKey];
@@ -936,13 +1082,13 @@ function openAzkarCategory(catKey) {
 
   document.getElementById('azkar-categories-container').style.display = 'none';
   document.getElementById('azkar-detail-container').style.display = 'block';
-  document.getElementById('azkar-detail-title').innerText = `${cat.icon} ${cat.title}`;
+  document.getElementById('azkar-detail-title').innerHTML = `${cat.icon} ${cat.title}`;
 
   renderAzkarList(catKey);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ⭐ رسم قائمة الأذكار
+//  رسم قائمة الأذكار
 function renderAzkarList(catKey) {
   const container = document.getElementById('azkar-container');
   if (!container) return;
@@ -960,13 +1106,13 @@ function renderAzkarList(catKey) {
     card.className = 'zkr-card';
     card.innerHTML = `
       <div class="zkr-text">${item.text}</div>
-      <div class="zkr-fadhyl">✨ ${item.fadhyl}</div>
+      <div class="zkr-fadhyl"> ${item.fadhyl}</div>
       <div class="zkr-actions-row">
-        <button class="zkr-action-btn-sm" onclick="playZkrAudio('${itemId}')">🔊 استماع</button>
-        <button class="zkr-action-btn-sm" onclick="copyZkrText('${itemId}')">📋 نسخ</button>
-        <button class="zkr-action-btn-sm" onclick="resetZkrCount('${itemId}', ${item.count}, '${catKey}')">🔄 إعادة</button>
+        <button class="zkr-action-btn-sm" onclick="playZkrAudio('${itemId}')">[[i:volume]] استماع</button>
+        <button class="zkr-action-btn-sm" onclick="copyZkrText('${itemId}')">[[i:clipboard]] نسخ</button>
+        <button class="zkr-action-btn-sm" onclick="resetZkrCount('${itemId}', ${item.count}, '${catKey}')">[[i:refresh]] إعادة</button>
         <button class="zkr-count-btn ${currentCount === 0 ? 'completed' : ''}" onclick="decrementZkr('${itemId}', ${item.count}, '${catKey}')">
-          ${currentCount === 0 ? '✓ تمت' : currentCount}
+          ${currentCount === 0 ? '[[i:check]] تمت' : currentCount}
         </button>
       </div>
     `;
@@ -1026,7 +1172,7 @@ function copyZkrText(itemId) {
   if (!text) return;
 
   navigator.clipboard.writeText(text).then(() => {
-    alert('تم نسخ نص الذكر بنجاح! 📋');
+    alert('تم نسخ نص الذكر بنجاح!');
   });
 }
 
@@ -1080,7 +1226,7 @@ const lecturesData = [
       card.querySelector('.play-lecture-btn').onclick = () => {
         const player = document.getElementById('lecture-audio-player');
         const titleEl = document.getElementById('lecture-now-title');
-        if (titleEl) titleEl.innerText = `🔊 تشغيل: ${lec.title} (${lec.sheikh})`;
+        if (titleEl) titleEl.innerHTML = `[[i:volume]] تشغيل: ${lec.title} (${lec.sheikh})`;
         if (player) {
           player.src = lec.audioUrl;
           player.play().catch(() => alert('تعذر تشغيل المحاضرة، جرب واحدة أخرى.'));
@@ -1132,7 +1278,7 @@ const lecturesData = [
       const card = document.createElement('div');
       card.className = 'info-card';
       card.innerHTML = `
-        <div class="info-title">💡 ${item.title}</div>
+        <div class="info-title">[[i:info]] ${item.title}</div>
         <div class="info-desc">${item.desc}</div>
       `;
       container.appendChild(card);
@@ -1222,7 +1368,7 @@ const lecturesData = [
   function openAuthModal() { document.getElementById('auth-modal').style.display = 'flex'; }
   function closeAuthModal() { document.getElementById('auth-modal').style.display = 'none'; }
   
-  // ⭐ تسجيل الدخول بجوجل
+  //  تسجيل الدخول بجوجل
   function loginWithGoogle() {
     if (!firebaseAuth) {
       alert('Firebase غير مهيأ. تأكد من اتصال الإنترنت.');
@@ -1255,7 +1401,7 @@ const lecturesData = [
       });
   }
   
-  // ⭐ إرسال كود التحقق للهاتف
+  //  إرسال كود التحقق للهاتف
   function sendOTP() {
     if (!firebaseAuth) {
       alert('Firebase غير مهيأ.');
@@ -1280,7 +1426,7 @@ const lecturesData = [
       .then((result) => {
         confirmationResult = result;
         document.getElementById('otp-section').style.display = 'block';
-        alert('تم إرسال كود التحقق إلى هاتفك 📲');
+        alert('تم إرسال كود التحقق إلى هاتفك');
       })
       .catch((err) => {
         console.error('Phone sign-in error:', err);
@@ -1292,7 +1438,7 @@ const lecturesData = [
       });
   }
   
-  // ⭐ تأكيد الكود
+  //  تأكيد الكود
   function verifyOTP() {
     const code = document.getElementById('otp-code-input')?.value.trim();
     if (!code || !confirmationResult) {
@@ -1335,12 +1481,12 @@ const lecturesData = [
         <div class="user-profile-badge" onclick="logoutUser()">
           <span class="user-avatar-sm">${initial}</span>
           <span class="user-name-sm">${shortName}</span>
-          <span title="تسجيل الخروج">🚪</span>
+          <span title="تسجيل الخروج">[[i:logout]]</span>
         </div>
       `;
       if (greeting) greeting.textContent = `مرحباً بك، ${shortName}`;
     } else if (container) {
-      container.innerHTML = `<button class="auth-btn-sm" onclick="openAuthModal()">🔑 دخول</button>`;
+      container.innerHTML = `<button class="auth-btn-sm" onclick="openAuthModal()">[[i:key]] دخول</button>`;
       if (greeting) greeting.textContent = `السلام عليكم ورحمة الله`;
     }
   }
@@ -1434,8 +1580,8 @@ const lecturesData = [
         <div class="post-content">${post.text || ''}</div>
         ${post.image ? `<img src="${post.image}" class="post-image">` : ''}
         <div class="post-actions">
-          <span onclick="likePost(${post.id})">❤️ إعجاب (${post.likes})</span>
-          <span>💬 تعليق</span>
+          <span onclick="likePost(${post.id})">[[i:heart]] إعجاب (${post.likes})</span>
+          <span>[[i:comment]] تعليق</span>
         </div>
       `;
       container.appendChild(pCard);
@@ -1474,14 +1620,14 @@ const lecturesData = [
       totalSeconds--;
       const m = Math.floor(totalSeconds / 60);
       const s = totalSeconds % 60;
-      if (statusSpan) statusSpan.innerText = `⏳ سينتهي الصوت خلال ${m}:${s < 10 ? '0' : ''}${s}`;
+      if (statusSpan) statusSpan.innerHTML = `[[i:clock]] سينتهي الصوت خلال ${m}:${s < 10 ? '0' : ''}${s}`;
       if (totalSeconds <= 0) clearInterval(timerCountdownInterval);
     }, 1000);
   
     sleepTimerTimeout = setTimeout(() => {
       const player = document.getElementById('main-audio-player');
       if (player) player.pause();
-      if (statusSpan) statusSpan.innerText = '🛑 تم الإيقاف أوتوماتيكياً';
+      if (statusSpan) statusSpan.innerHTML = '[[i:stop]] تم الإيقاف أوتوماتيكياً';
     }, minutesNum * 60 * 1000);
   }
   

@@ -820,52 +820,124 @@
 /* =============================================
    11. القبلة
    ============================================= */
-.qibla-container { text-align: center; padding: 20px 10px; }
+.qibla-container { text-align: center; padding: 14px 10px 30px; }
 
 .compass-wrapper {
-  width: 220px;
-  height: 220px;
-  margin: 0 auto 20px;
+  width: 262px;
+  height: 262px;
+  margin: 6px auto 16px;
   position: relative;
   border-radius: 50%;
-  border: 6px solid var(--primary-color);
-  background: var(--bg-card);
-  box-shadow: var(--shadow-soft);
+  background: radial-gradient(circle at 50% 45%, rgba(53, 196, 138, 0.10), rgba(10, 15, 13, 0.98) 70%);
+  border: 1px solid rgba(53, 196, 138, 0.35);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65), 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.compass-wrapper.aligned {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(53, 196, 138, 0.18), 0 0 34px rgba(53, 196, 138, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.compass-rose {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+.cpt-tick {
+  position: absolute;
+  top: 6px;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.22);
+  transform-origin: 50% 125px;
+}
+.cpt-tick.mid { height: 10px; background: rgba(255, 255, 255, 0.38); }
+.cpt-tick.major { height: 14px; width: 2px; background: rgba(53, 196, 138, 0.85); }
+
+.cpt-card {
+  position: absolute;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  transform-origin: 50% 50%;
+}
+.cpt-n { top: 24px; left: calc(50% - 8px); color: var(--primary-color); }
+.cpt-s { bottom: 24px; left: calc(50% - 8px); }
+.cpt-e { right: 26px; top: calc(50% - 10px); }
+.cpt-w { left: 26px; top: calc(50% - 10px); }
+
+.qibla-mark {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+.qibla-mark-ico {
+  position: absolute;
+  top: 46px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  background: rgba(53, 196, 138, 0.16);
+  border: 1px solid rgba(53, 196, 138, 0.55);
+  color: var(--primary-color);
+  font-size: 1rem;
+  box-shadow: 0 0 14px rgba(53, 196, 138, 0.35);
 }
 
-.compass-dial {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transition: transform 0.5s ease-out;
-}
-
-.compass-needle {
-  width: 4px;
-  height: 90px;
-  background: red;
+.compass-center {
   position: absolute;
-  top: 20px;
-  left: calc(50% - 2px);
-  border-radius: 2px;
-  transform-origin: bottom center;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
-
-.kaaba-icon {
-  position: absolute;
-  top: 28px;
-  left: calc(50% - 12px);
-  font-size: 1.5rem;
+.compass-center-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 0 6px rgba(53, 196, 138, 0.12);
 }
 
 .qibla-angle-text {
   font-weight: 800;
-  color: var(--primary-color);
-  font-size: 1.1rem;
-  margin-bottom: 12px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.qibla-state {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin-bottom: 10px;
+  min-height: 18px;
+}
+.qibla-state.aligned { color: var(--primary-color); }
+.qibla-state.muted { color: var(--text-muted); font-weight: 600; }
+
+.qibla-hint {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  opacity: 0.75;
+  margin-bottom: 14px;
 }
 
 .qibla-details { padding: 10px 0; }

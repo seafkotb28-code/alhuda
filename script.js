@@ -813,6 +813,7 @@ const surahNames = [
       qtm: `https://server6.mp3quran.net/qtm/${formattedNum}.mp3`,
       rkrd: `https://server11.mp3quran.net/rkrd/${formattedNum}.mp3`,
       husr: `https://server13.mp3quran.net/husr/${formattedNum}.mp3`,
+      husr_mjwd: `https://cdn.mp3quran.net/audio/mahmoud-husary/r2/${formattedNum}.mp3`,
       minsh: `https://server10.mp3quran.net/minsh/${formattedNum}.mp3`,
       basit: `https://server7.mp3quran.net/basit/${formattedNum}.mp3`,
       dossari: `https://server11.mp3quran.net/yasser/${formattedNum}.mp3`,

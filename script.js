@@ -608,15 +608,10 @@ const surahNames = [
     const btnT = document.getElementById('view-mode-tafsir');
     if (btnM) btnM.classList.toggle('active', mode === 'mushaf');
     if (btnT) btnT.classList.toggle('active', mode === 'tafsir');
-    if (mushafView) mushafView.style.display = mode === 'mushaf' ? 'block' : 'none';
-    if (textContent) textContent.style.display = mode === 'tafsir' ? 'block' : 'none';
-    if (inlineTgl) inlineTgl.style.display = 'none';
-    if (mode === 'tafsir' && textContent) {
-      setTimeout(function () { try { textContent.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 140);
-    }
-    if (hint) hint.innerHTML = mode === 'mushaf'
-      ? '[[i:info]] اسحب أو استخدم الأزرار لتقليب صفحات المصحف، وبدّل إلى [[i:book]] التفسير بالآيات لعرض التفسير تحت كل آية'
-      : '[[i:info]] تحت كل آية تجد الميسّر والمختصر ومعاني الكلمات، و[[i:volume]] للاستماع للآية';
+    if (mushafView) mushafView.style.display = 'none';
+    if (textContent) textContent.style.display = 'block';
+    if (inlineTgl) inlineTgl.style.display = '';
+    if (hint) hint.innerHTML = '[[i:info]] اضغط على أي آية للاستماع أو لقراءة تفسيرها، واضغط على علامة الحفظ لحفظ الآية';
   };
 
   // تقليب صفحات المصحف بالسحب على الموبايل
@@ -648,7 +643,6 @@ const surahNames = [
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateAudioSource();
     mushafPage = SURAH_START_PAGE[id - 1] || 1;
-    renderMushafPage();
     setSurahViewMode('mushaf');
   
     const textDisplay = document.getElementById('surah-text-content');

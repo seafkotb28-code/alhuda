@@ -2,7 +2,7 @@
 // الهدى — Service Worker
 // تخزين ملفات الموقع للعمل أوفلاين + تحديث تلقائي للنسخ
 // =============================================
-const CACHE_VERSION = 'alhuda-v14';
+const CACHE_VERSION = 'alhuda-v15';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -87,8 +87,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // ملفات الموقع: الكاش الأول مع تحديث في الخلفية
+  // ملفات الموقع: HTML/JS/CSS من الشبكة أولًا علشان التحديثات توصل فورًا
   if (url.origin === self.location.origin) {
+    const p = url.pathname;
+    const freshFirst = /\.(html|js|css|json)$/.test(p) || p === '/' || p.endsWith('/');
+    if (freshFirst) {
+      event.respondWith(
+        fetch(new Request(request.url, { cache: 'no-store', credentials: 'same-origin' }))
+          .then((response) => {
+            if (response && response.status === 200) {
+              const copy = response.clone();
+              caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+            }
+            return response;
+          })
+          .catch(() => caches.match(request).then((c) => c || caches.match('./index.html')))
+      );
+      return;
+    }
+    // صور وخطوط وأيقونات: الكاش الأول مع تحديث في الخلفية
     event.respondWith(
       caches.match(request).then((cached) => {
         const network = fetch(request)
@@ -105,7 +122,6 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-
   // أي حاجة تانية: شبكة، ولو فشلت كاش
   event.respondWith(fetch(request).catch(() => caches.match(request)));
 });

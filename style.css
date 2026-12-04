@@ -2525,8 +2525,8 @@ body.story-open { overflow: hidden; }
 
 .ayah-block {
   position: relative;
-  padding: 16px 6px 16px 34px;
-  border-bottom: 1px solid var(--border-color);
+  padding: 20px 40px 20px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   cursor: pointer;
 }
 
@@ -2534,14 +2534,16 @@ body.story-open { overflow: hidden; }
 
 .ayah-bm {
   position: absolute;
-  top: 14px;
-  left: 0;
-  width: 28px;
-  height: 28px;
+  top: 12px;
+  right: 0;
+  left: auto;
+  width: 30px;
+  height: 30px;
   border: none;
   background: none;
-  opacity: 0.32;
-  font-size: 0.95rem;
+  opacity: 0.38;
+  color: var(--text-muted);
+  font-size: 1.05rem;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -2549,27 +2551,30 @@ body.story-open { overflow: hidden; }
 .ayah-bm.on { opacity: 1; }
 
 .ayah-block-text {
-  font-family: 'Amiri Quran', 'Cairo', serif;
-  font-size: 1.32rem;
-  line-height: 2.2;
+  font-family: 'Amiri Quran', 'Amiri', 'Scheherazade New', serif;
+  font-size: 1.52rem;
+  line-height: 2.15;
   color: var(--text-main);
   text-align: right;
+  word-spacing: normal;
+  letter-spacing: 0;
 }
 
 .ayah-rosette {
   display: inline-grid;
   place-items: center;
-  min-width: 26px;
-  height: 26px;
-  margin-right: 6px;
-  padding: 0 4px;
+  min-width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  padding: 0 5px;
   border: 1px solid var(--accent-gold);
   border-radius: 50%;
   font-family: 'Cairo', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 800;
   color: var(--accent-gold);
   vertical-align: middle;
+  line-height: 1;
 }
 
 /* شريط علوي: عنوان الهدى في وسط الشريط */
@@ -2599,3 +2604,9 @@ header .logo span { font-size: 1.1rem; }
 .asma-name{font-family:'Amiri Quran','Cairo',serif;font-size:1rem;font-weight:700;color:var(--primary-color)}
 .asma-mean{font-size:.55rem;line-height:1.35;color:var(--text-muted);text-align:center}
 .asma-empty{grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:.75rem;padding:20px 0}
+
+/* ===== شاشة قراءة السورة (شكل الآيات) ===== */
+#surah-text-content { padding-bottom: 130px; }
+#surah-text-content .quran-bismillah { margin: 4px 0 10px; }
+.surah-reader-box { padding-bottom: 120px; }
+#view-quran { padding-bottom: 120px; }

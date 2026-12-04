@@ -124,19 +124,38 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       alhudaSwRefreshing = true;
       location.reload();
     });
-    window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').then((reg) => {
-      // لو في نسخة جديدة من الموقع، حدّثها
-      reg.addEventListener('updatefound', () => {
-        const worker = reg.installing;
-        if (worker) worker.addEventListener('statechange', () => {
-          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-            console.log('نسخة جديدة من الهدى جاهزة — أعد تحميل الصفحة للتحديث.');
-          }
-        });
+    function alhudaUpdateBar(reg) {
+      if (document.getElementById('alhuda-update-bar')) return;
+      const bar = document.createElement('div');
+      bar.id = 'alhuda-update-bar';
+      bar.className = 'update-bar';
+      bar.innerHTML = '<span>نسخة جديدة من الهدى جاهزة</span><button type="button">تحديث الآن</button>';
+      bar.querySelector('button').addEventListener('click', () => {
+        bar.querySelector('button').textContent = 'جاري التحديث…';
+        try { if (reg.waiting) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
+        setTimeout(() => location.reload(), 1200);
       });
-    }).catch((e) => console.warn('Service worker registration failed:', e));
-  });
+      document.body.appendChild(bar);
+    }
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        window.__alhudaSW = reg;
+        if (reg.waiting && navigator.serviceWorker.controller) alhudaUpdateBar(reg);
+        reg.addEventListener('updatefound', () => {
+          const worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) alhudaUpdateBar(reg);
+          });
+        });
+        const alhudaCheck = () => { reg.update().catch(() => {}); };
+        setInterval(alhudaCheck, 10 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') alhudaCheck();
+        });
+        window.addEventListener('focus', alhudaCheck);
+      }).catch((e) => console.warn('Service worker registration failed:', e));
+    });
   }
   
   // =============================================
@@ -1791,5 +1810,16 @@ const lecturesData = [
   });
 
   // ورقة "المزيد" في شريط التنقل
-  function openMoreSheet() { document.getElementById('more-sheet').style.display = 'flex'; }
+  window.ALHUDA_BUILD = 'v15 · 2026-12-04';
+  function openMoreSheet() {
+    document.getElementById('more-sheet').style.display = 'flex';
+    const v = document.getElementById('app-version');
+    if (v) {
+      let swv = '';
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) swv = ' · محفوظ أوفلاين';
+      } catch (e) {}
+      v.textContent = 'الإصدار ' + window.ALHUDA_BUILD + swv;
+    }
+  }
   function closeMoreSheet() { document.getElementById('more-sheet').style.display = 'none'; }

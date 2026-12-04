@@ -1972,7 +1972,7 @@ body.azkar-reader-open { overflow: hidden; }
 }
 
 .bottom-nav button .bn-ico { font-size: 1.12rem; line-height: 1.15; }
-.bottom-nav button .bn-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; line-height: 1.7; display: block; }
+.bottom-nav button .bn-lbl { white-space: nowrap; overflow: visible; text-overflow: clip; max-width: 100%; line-height: 1.7; display: block; font-size: 0.62rem; letter-spacing: 0; }
 
 .bottom-nav button.active-bottom {
   background: rgba(53, 196, 138, 0.16);

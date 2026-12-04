@@ -71,6 +71,35 @@
     });
     catsContainer.appendChild(quick);
 
+    // زر تصفير كل الأذكار (ضغطة تانية للتأكيد)
+    const resetAllBtn = document.createElement('button');
+    resetAllBtn.className = 'azkar-reset-all';
+    resetAllBtn.id = 'azkar-reset-all';
+    resetAllBtn.type = 'button';
+    resetAllBtn.textContent = '↺ تصفير كل الأذكار';
+    let resetAllArmed = false;
+    let resetAllTimer = null;
+    resetAllBtn.addEventListener('click', () => {
+      if (!resetAllArmed) {
+        resetAllArmed = true;
+        resetAllBtn.classList.add('armed');
+        resetAllBtn.textContent = 'متأكد؟ دوس تاني للتصفير';
+        clearTimeout(resetAllTimer);
+        resetAllTimer = setTimeout(() => {
+          resetAllArmed = false;
+          resetAllBtn.classList.remove('armed');
+          resetAllBtn.textContent = '↺ تصفير كل الأذكار';
+        }, 3500);
+        return;
+      }
+      clearTimeout(resetAllTimer);
+      resetAllArmed = false;
+      writeMap({});
+      if (typeof triggerVibration === 'function') triggerVibration(40);
+      showAzkarCategories();
+    });
+    catsContainer.appendChild(resetAllBtn);
+
     Object.entries(azkarDatabase).forEach(([key, cat]) => {
       const stats = categoryStats(key);
       const card = document.createElement('button');
@@ -116,17 +145,27 @@
           <div class="azkar-done-emoji">✅</div>
           <div class="azkar-done-title">خلصت الأذكار</div>
           <div class="azkar-done-sub">تقبّل الله 🤍</div>
-          <button class="azkar-done-btn" onclick="resetAzkarCategory()">ابدأ من جديد</button>
+          <button class="azkar-done-btn" onclick="resetAzkarCategory()">↺ ابدأ من جديد</button>
         </div>
       </div>
       <div class="azkar-reader-bottom">
-        <div class="azkar-tap-circle" id="azkar-tap-circle" role="button" aria-label="سبّح">
-          <span id="azkar-tap-count">1</span>
+        <div class="azkar-tap-row">
+          <button class="azkar-reset-btn" id="azkar-reset-one" type="button" aria-label="تصفير عداد هذا الذكر">↺<span>تصفير</span></button>
+          <div class="azkar-tap-circle" id="azkar-tap-circle" role="button" aria-label="سبّح">
+            <span id="azkar-tap-count">1</span>
+          </div>
+          <button class="azkar-reset-btn" id="azkar-reset-cat" type="button" aria-label="تصفير كل أذكار الفئة">↺<span>الكل</span></button>
         </div>
         <div class="azkar-next-line" id="azkar-next-line"></div>
       </div>
+      <div class="azkar-toast" id="azkar-toast"></div>
     `;
     document.body.appendChild(overlay);
+
+    const resetOneBtn = overlay.querySelector('#azkar-reset-one');
+    if (resetOneBtn) resetOneBtn.addEventListener('click', (e) => { e.stopPropagation(); resetCurrentZekr(); });
+    const resetCatBtn = overlay.querySelector('#azkar-reset-cat');
+    if (resetCatBtn) resetCatBtn.addEventListener('click', (e) => { e.stopPropagation(); armResetCategory(); });
 
     const body = overlay.querySelector('#azkar-reader-body');
     let touchStartX = null;
@@ -181,8 +220,13 @@
 
   function closeReader() {
     const overlay = $('azkar-reader');
+    const wasOpen = !!(overlay && overlay.classList.contains('open'));
     if (overlay) overlay.classList.remove('open');
     document.body.classList.remove('azkar-reader-open');
+    if (wasOpen) {
+      disarmResetCat();
+      try { window.showAzkarCategories(); } catch (e) {}
+    }
   }
 
   window.resetAzkarCategory = function () {
@@ -195,6 +239,64 @@
     showAzkarCategories();
     openAzkarCategory(readerCategory);
   };
+
+  // ---------- التصفير (إعادة العدادات لتبدأ من جديد) ----------
+  let azkarToastTimer = null;
+  function flashAzkarToast(msg) {
+    const t = $('azkar-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(azkarToastTimer);
+    azkarToastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+  }
+
+  function resetCurrentZekr() {
+    if (!readerCategory) return;
+    const item = currentItem();
+    if (!item) return;
+    const map = readMap();
+    map[`${readerCategory}_${readerIndex}`] = item.count;
+    writeMap(map);
+    if (typeof triggerVibration === 'function') triggerVibration(40);
+    renderReader();
+    flashAzkarToast('تم تصفير العداد');
+  }
+
+  let resetCatArmed = false;
+  let resetCatTimer = null;
+  function disarmResetCat() {
+    resetCatArmed = false;
+    clearTimeout(resetCatTimer);
+    const btn = $('azkar-reset-cat');
+    if (btn) {
+      btn.classList.remove('armed');
+      btn.innerHTML = '↺<span>الكل</span>';
+    }
+  }
+
+  function armResetCategory() {
+    const btn = $('azkar-reset-cat');
+    if (!resetCatArmed) {
+      resetCatArmed = true;
+      if (btn) {
+        btn.classList.add('armed');
+        btn.innerHTML = '↺<span>متأكد؟</span>';
+      }
+      clearTimeout(resetCatTimer);
+      resetCatTimer = setTimeout(disarmResetCat, 3500);
+      return;
+    }
+    disarmResetCat();
+    if (!readerCategory) return;
+    const map = readMap();
+    azkarDatabase[readerCategory].items.forEach((item, i) => { map[`${readerCategory}_${i}`] = item.count; });
+    writeMap(map);
+    readerIndex = 0;
+    if (typeof triggerVibration === 'function') triggerVibration(40);
+    renderReader();
+    flashAzkarToast('تم تصفير كل أذكار الفئة');
+  }
 
   function currentItem() {
     if (!readerCategory) return null;
@@ -219,7 +321,9 @@
     const cardBox = $('azkar-reader-card');
     const bottom = document.querySelector('.azkar-reader-bottom');
 
-    if (!item) {
+    const allDone = cat.items.every((it, i) => remainingOf(`${readerCategory}_${i}`, it) === 0);
+
+    if (!item || allDone) {
       if (doneBox) doneBox.classList.add('show');
       if (cardBox) cardBox.style.display = 'none';
       if (bottom) bottom.style.display = 'none';

@@ -2682,3 +2682,43 @@ header .logo span { font-size: 1.1rem; }
 #surah-text-content .quran-bismillah { margin: 4px 0 10px; }
 .surah-reader-box { padding-bottom: 120px; }
 #view-quran { padding-bottom: 120px; }
+
+
+/* شريط تحديث النسخة */
+.update-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 999px;
+  background: rgba(14, 21, 17, 0.96);
+  border: 1px solid rgba(53, 196, 138, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  color: #d8e6df;
+  font-size: 0.8rem;
+  font-family: inherit;
+  direction: rtl;
+}
+.update-bar button {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: var(--primary-color);
+  color: #06211a;
+  font-weight: 800;
+  font-size: 0.78rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.app-version {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #7d9189;
+  direction: rtl;
+}

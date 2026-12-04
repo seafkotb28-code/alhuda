@@ -51,32 +51,44 @@
     detailContainer.style.display = 'none';
     catsContainer.innerHTML = '';
 
-    // شريط "أذكار اليوم" السريع
-    const quick = document.createElement('div');
-    quick.className = 'azkar-quick-row';
-    ['morning', 'evening', 'sleep'].forEach((key) => {
+    // بطاقة "أذكار اليوم" (الصباح / المساء / النوم)
+    const dayKeys = ['morning', 'evening', 'sleep'].filter((k) => azkarDatabase[k]);
+    let dayDone = 0;
+    dayKeys.forEach((k) => { if (categoryStats(k).percent === 100) dayDone++; });
+
+    const today = document.createElement('div');
+    today.className = 'azkar-today-card';
+    today.innerHTML = `
+      <div class="azkar-today-head">
+        <span class="azkar-today-count">${dayDone} من ${dayKeys.length}</span>
+        <span class="azkar-today-title">أذكار اليوم</span>
+      </div>
+      <div class="azkar-today-row"></div>
+    `;
+    const todayRow = today.querySelector('.azkar-today-row');
+    dayKeys.forEach((key) => {
       const cat = azkarDatabase[key];
-      if (!cat) return;
       const stats = categoryStats(key);
       const btn = document.createElement('button');
-      btn.className = 'azkar-quick-item';
+      btn.type = 'button';
+      btn.className = 'azkar-today-item';
       btn.innerHTML = `
-        <span class="azkar-quick-ring" style="--p:${stats.percent}">
-          <span class="azkar-quick-ico">${cat.icon}</span>
+        <span class="azkar-today-ring" style="--p:${stats.percent}">
+          <span class="azkar-today-ico">${cat.icon}</span>
         </span>
-        <span class="azkar-quick-lbl">${cat.title.replace('أذكار ', '')}</span>
+        <span class="azkar-today-lbl">${cat.title.replace('أذكار ', '')}</span>
       `;
       btn.addEventListener('click', () => openAzkarCategory(key));
-      quick.appendChild(btn);
+      todayRow.appendChild(btn);
     });
-    catsContainer.appendChild(quick);
+    catsContainer.appendChild(today);
 
     // زر تصفير كل الأذكار (ضغطة تانية للتأكيد)
     const resetAllBtn = document.createElement('button');
     resetAllBtn.className = 'azkar-reset-all';
     resetAllBtn.id = 'azkar-reset-all';
     resetAllBtn.type = 'button';
-    resetAllBtn.textContent = '↺ تصفير كل الأذكار';
+    resetAllBtn.innerHTML = '[[i:reset]] تصفير كل الأذكار';
     let resetAllArmed = false;
     let resetAllTimer = null;
     resetAllBtn.addEventListener('click', () => {
@@ -88,7 +100,7 @@
         resetAllTimer = setTimeout(() => {
           resetAllArmed = false;
           resetAllBtn.classList.remove('armed');
-          resetAllBtn.textContent = '↺ تصفير كل الأذكار';
+          resetAllBtn.innerHTML = '[[i:reset]] تصفير كل الأذكار';
         }, 3500);
         return;
       }
@@ -105,13 +117,9 @@
       const card = document.createElement('button');
       card.className = 'azkar-card';
       card.innerHTML = `
-        <div class="azkar-card-top">
-          <span class="azkar-card-count">${stats.done} من ${stats.total}</span>
-          <span class="azkar-card-icon">${cat.icon}</span>
-        </div>
-        <div class="azkar-card-title">${cat.title}</div>
-        <div class="azkar-card-desc">${cat.desc || ''}</div>
-        <div class="azkar-card-bar"><span style="width:${stats.percent}%"></span></div>
+        <span class="azkar-card-icon">${cat.icon}</span>
+        <span class="azkar-card-title">${cat.title}</span>
+        <span class="azkar-card-bar"><span style="width:${stats.percent}%"></span></span>
       `;
       card.addEventListener('click', () => openAzkarCategory(key));
       catsContainer.appendChild(card);
@@ -131,7 +139,7 @@
     overlay.className = 'azkar-reader';
     overlay.innerHTML = `
       <div class="azkar-reader-top">
-        <button class="azkar-reader-back" onclick="closeAzkarReader()" aria-label="رجوع">→</button>
+        <button class="azkar-reader-back" onclick="closeAzkarReader()" aria-label="رجوع">[[i:arrow-right]]</button>
         <div class="azkar-reader-title" id="azkar-reader-title">أذكار</div>
         <div class="azkar-reader-counter" id="azkar-reader-counter">١ من ١</div>
       </div>
@@ -142,19 +150,19 @@
           <div class="azkar-reader-fadl" id="azkar-reader-fadl"></div>
         </div>
         <div class="azkar-reader-done" id="azkar-reader-done">
-          <div class="azkar-done-emoji">✅</div>
+          <div class="azkar-done-emoji">[[i:check]]</div>
           <div class="azkar-done-title">خلصت الأذكار</div>
-          <div class="azkar-done-sub">تقبّل الله 🤍</div>
-          <button class="azkar-done-btn" onclick="resetAzkarCategory()">↺ ابدأ من جديد</button>
+          <div class="azkar-done-sub">تقبّل الله [[i:heart]]</div>
+          <button class="azkar-done-btn" onclick="resetAzkarCategory()">[[i:reset]] ابدأ من جديد</button>
         </div>
       </div>
       <div class="azkar-reader-bottom">
         <div class="azkar-tap-row">
-          <button class="azkar-reset-btn" id="azkar-reset-one" type="button" aria-label="تصفير عداد هذا الذكر">↺<span>تصفير</span></button>
+          <button class="azkar-reset-btn" id="azkar-reset-one" type="button" aria-label="تصفير عداد هذا الذكر">[[i:reset]]<span>تصفير</span></button>
           <div class="azkar-tap-circle" id="azkar-tap-circle" role="button" aria-label="سبّح">
             <span id="azkar-tap-count">1</span>
           </div>
-          <button class="azkar-reset-btn" id="azkar-reset-cat" type="button" aria-label="تصفير كل أذكار الفئة">↺<span>الكل</span></button>
+          <button class="azkar-reset-btn" id="azkar-reset-cat" type="button" aria-label="تصفير كل أذكار الفئة">[[i:reset]]<span>الكل</span></button>
         </div>
         <div class="azkar-next-line" id="azkar-next-line"></div>
       </div>
@@ -271,7 +279,7 @@
     const btn = $('azkar-reset-cat');
     if (btn) {
       btn.classList.remove('armed');
-      btn.innerHTML = '↺<span>الكل</span>';
+      btn.innerHTML = '[[i:reset]]<span>الكل</span>';
     }
   }
 
@@ -281,7 +289,7 @@
       resetCatArmed = true;
       if (btn) {
         btn.classList.add('armed');
-        btn.innerHTML = '↺<span>متأكد؟</span>';
+        btn.innerHTML = '[[i:reset]]<span>متأكد؟</span>';
       }
       clearTimeout(resetCatTimer);
       resetCatTimer = setTimeout(disarmResetCat, 3500);
@@ -338,7 +346,7 @@
     if (textEl) textEl.textContent = item.text;
     const fadlEl = $('azkar-reader-fadl');
     if (fadlEl) {
-      fadlEl.textContent = item.fadhyl ? `✨ ${item.fadhyl}` : '';
+      fadlEl.textContent = item.fadhyl ? ` ${item.fadhyl}` : '';
       fadlEl.style.display = item.fadhyl ? 'block' : 'none';
     }
 

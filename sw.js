@@ -2,7 +2,7 @@
 // الهدى — Service Worker
 // تخزين ملفات الموقع للعمل أوفلاين + تحديث تلقائي للنسخ
 // =============================================
-const CACHE_VERSION = 'alhuda-v23';
+const CACHE_VERSION = 'alhuda-v25';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -28,7 +28,6 @@ self.addEventListener('install', (event) => {
       .then((cache) => Promise.all(
         SHELL_ASSETS.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
       ))
-      .then(() => self.skipWaiting())
   );
 });
 
@@ -47,6 +46,12 @@ self.addEventListener('activate', (event) => {
 // رسالة من الصفحة لتحديث فوري
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data && event.data.type === 'GET_VERSION') {
+    const port = event.ports && event.ports[0];
+    const reply = { type: 'VERSION', version: CACHE_VERSION };
+    if (port) port.postMessage(reply);
+    else if (event.source) event.source.postMessage(reply);
+  }
 });
 
 function isApiRequest(url) {

@@ -335,14 +335,17 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   let locationPermissionAsked = false;
   
   const azanAudioMap = {
-    makkah: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
-    madinah: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
-    afasy: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
-    qatami: 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3',
+    makkah: 'https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3',
+    madinah: 'https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3',
+
+    qatami: 'https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3',
     abdulbasit: 'https://cdn.islamic.network/quran/audio/128/ar.abdulbasitmurattal/1.mp3'
   };
   
-  function changeAzanVoice(voice) { currentAzanVoice = voice; }
+  function changeAzanVoice(voice) {
+    if (voice === 'afasy') voice = 'makkah';
+    currentAzanVoice = voice;
+  }
   function toggleAutoAzan(enabled) { autoAzanEnabled = enabled; }
   
   function prayerDateKey() {
@@ -1156,7 +1159,7 @@ const surahNames = [
   
     const serverMap = {
       lhdan: `https://server8.mp3quran.net/lhdan/${formattedNum}.mp3`,
-      afs: `https://server8.mp3quran.net/afs/${formattedNum}.mp3`,
+
       qtm: `https://server6.mp3quran.net/qtm/${formattedNum}.mp3`,
       rkrd: `https://server11.mp3quran.net/rkrd/${formattedNum}.mp3`,
       husr: `https://server13.mp3quran.net/husr/${formattedNum}.mp3`,
@@ -1169,7 +1172,7 @@ const surahNames = [
   
     const audioPlayer = document.getElementById('main-audio-player');
     if (audioPlayer) {
-      audioPlayer.src = serverMap[reciter] || serverMap['lhdan'];
+      audioPlayer.src = serverMap[reciter] || serverMap['husr'];
       audioPlayer.load();
     }
   }
@@ -1280,10 +1283,10 @@ const surahNames = [
 
   // مصادر صوت الآية لكل قارئ (everyayah) — نفس القارئ المختار في الإعدادات
   const AYAH_CDN = {
-    lhdan: 'Alafasy_128kbps',
-    afs: 'Alafasy_128kbps',
+    lhdan: 'Husary_128kbps',
+
     qtm: 'Nasser_Alqatami_128kbps',
-    rkrd: 'Alafasy_128kbps',
+    rkrd: 'Husary_128kbps',
     husr: 'Husary_128kbps',
     husr_mjwd: 'Husary_Mujawwad_64kbps',
     minsh: 'Minshawy_Murattal_128kbps',
@@ -1293,7 +1296,8 @@ const surahNames = [
   };
   function currentReciter() {
     const sel = document.getElementById('reciter-select');
-    return (sel && sel.value) || localStorage.getItem('alhoda-reciter') || 'lhdan';
+    const v = (sel && sel.value) || localStorage.getItem('alhoda-reciter') || 'lhdan';
+    return (v === 'afs') ? 'lhdan' : v;
   }
   function ayahAudioFolder() { return AYAH_CDN[currentReciter()] || 'Yasser_Ad-Dussary_128kbps'; }
   function reciterLabel() {
@@ -1304,6 +1308,7 @@ const surahNames = [
   function restoreReciterChoice() {
     const saved = localStorage.getItem('alhoda-reciter');
     const sel = document.getElementById('reciter-select');
+    if (saved === 'afs') { try { localStorage.setItem('alhoda-reciter', 'lhdan'); } catch (e) {} sel && (sel.value = 'lhdan'); return; }
     if (saved && sel) { sel.value = saved; }
   }
   window.addEventListener('DOMContentLoaded', function () { try { restoreReciterChoice(); } catch (e) {} });
@@ -1320,7 +1325,7 @@ const surahNames = [
     }
     const folder = ayahAudioFolder();
     const url = `https://everyayah.com/data/${folder}/${String(surahNum).padStart(3, '0')}${String(ayahNum).padStart(3, '0')}.mp3`;
-    const fb = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${surahNum}${String(ayahNum).padStart(3, '0')}.mp3`;
+    const fb = `https://cdn.islamic.network/quran/audio/128/ar.husary/${surahNum}${String(ayahNum).padStart(3, '0')}.mp3`;
     const surahLabel = 'سورة ' + (surahNames[surahNum - 1] || surahNum);
     const sub = 'الآية ' + toArabicDigits(ayahNum) + (reciterLabel() ? ' · ' + reciterLabel() : '');
 
@@ -1912,27 +1917,190 @@ const lecturesData = [
     lecturesData.forEach((lec, index) => {
       const card = document.createElement('div');
       card.className = 'lecture-card';
+      const savedSec = lecturePositions()[lec.audioUrl] || 0;
+      const resumeChip = savedSec > 5 ? `<div class="lecture-resume">متابعة من ${fmtTime(savedSec)}</div>` : '';
       card.innerHTML = `
         <div>
           <div class="lecture-title">${lec.title}</div>
           <div class="lecture-sheikh">${lec.sheikh}</div>
+          ${resumeChip}
         </div>
-        <button class="play-lecture-btn" data-index="${index}">▶ استماع</button>
+        <button class="play-lecture-btn" data-index="${index}">${savedSec > 5 ? 'متابعة' : 'استماع'}</button>
       `;
   
       card.querySelector('.play-lecture-btn').onclick = () => {
-        const player = document.getElementById('lecture-audio-player');
         const titleEl = document.getElementById('lecture-now-title');
         if (titleEl) titleEl.innerHTML = `[[i:volume]] تشغيل: ${lec.title} (${lec.sheikh})`;
-        if (player) {
-          player.src = lec.audioUrl;
-          player.play().catch(() => alert('تعذر تشغيل المحاضرة، جرب واحدة أخرى.'));
-        }
+        window.playLecture(index);
       };
       container.appendChild(card);
     });
   }
   
+  // =============================================
+  // حفظ موضع المحاضرات + مشغّل سفلي داكن
+  // =============================================
+  const LECTURE_POS_KEY = 'alhoda-lecture-pos';
+
+  function lecturePositions() {
+    try { return JSON.parse(localStorage.getItem(LECTURE_POS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveLecturePosition(url, sec) {
+    if (!url || !isFinite(sec)) return;
+    const all = lecturePositions();
+    if (sec > 5) all[url] = Math.floor(sec); else delete all[url];
+    try { localStorage.setItem(LECTURE_POS_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    const mm = String(m).padStart(2, '0'), ss = String(s).padStart(2, '0');
+    return h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss;
+  }
+
+  let lectureSaveTick = 0;
+  let lectureCurrentUrl = '';
+  let lectureCurrentTitle = '';
+
+  function lecturePlayer() { return document.getElementById('lecture-audio-player'); }
+
+  function updateLectureBar() {
+    const a = lecturePlayer();
+    const bar = document.getElementById('lecture-bar');
+    if (!a || !bar) return;
+    const toggle = document.getElementById('lec-toggle');
+    if (toggle) {
+      const playing = !a.paused && !a.ended;
+      toggle.textContent = playing ? 'إيقاف مؤقت' : 'تشغيل';
+      toggle.classList.toggle('playing', !!playing);
+    }
+    const t = document.getElementById('lec-time');
+    if (t) t.textContent = fmtTime(a.currentTime) + ' / ' + (isFinite(a.duration) ? fmtTime(a.duration) : '—');
+    const seek = document.getElementById('lec-seek');
+    if (seek && isFinite(a.duration) && a.duration > 0) {
+      seek.value = String(Math.round(a.currentTime / a.duration * 1000));
+    }
+  }
+
+  function showLectureBar(title) {
+    const bar = document.getElementById('lecture-bar');
+    if (bar) bar.style.display = 'flex';
+    const t = document.getElementById('lec-title');
+    if (t) t.textContent = title || '';
+    updateLectureBar();
+  }
+
+  window.lectureToggle = function () {
+    const a = lecturePlayer();
+    if (!a || !a.src) return;
+    if (a.paused) a.play().catch(() => {}); else a.pause();
+    setTimeout(updateLectureBar, 120);
+  };
+
+  window.lectureStop = function () {
+    const a = lecturePlayer();
+    if (!a) return;
+    saveLecturePosition(lectureCurrentUrl, a.currentTime);
+    a.pause();
+    const bar = document.getElementById('lecture-bar');
+    if (bar) bar.style.display = 'none';
+  };
+
+  window.lectureSeek = function (val) {
+    const a = lecturePlayer();
+    if (!a || !isFinite(a.duration)) return;
+    a.currentTime = Math.round(a.duration * (Number(val) / 1000));
+    updateLectureBar();
+  };
+
+  window.lectureRestart = function () {
+    const a = lecturePlayer();
+    if (!a) return;
+    a.currentTime = 0;
+    saveLecturePosition(lectureCurrentUrl, 0);
+    hideLectureCue();
+    if (a.paused) a.play().catch(() => {});
+    updateLectureBar();
+  };
+
+  function showLectureCue(sec) {
+    const cue = document.getElementById('lecture-resume-cue');
+    const txt = document.getElementById('lecture-resume-text');
+    if (!cue) return;
+    if (txt) txt.textContent = 'متابعة من ' + fmtTime(sec);
+    cue.style.display = 'flex';
+  }
+  function hideLectureCue() {
+    const cue = document.getElementById('lecture-resume-cue');
+    if (cue) cue.style.display = 'none';
+  }
+
+  window.playLecture = function (index) {
+    const lec = lecturesData[index];
+    if (!lec) return;
+    const a = lecturePlayer();
+    if (!a) return;
+    const others = document.getElementById('main-audio-player');
+    if (others) { try { others.pause(); } catch (e) {} }
+
+    lectureCurrentUrl = lec.audioUrl;
+    lectureCurrentTitle = lec.title;
+    const saved = lecturePositions()[lec.audioUrl] || 0;
+
+    a.src = lec.audioUrl;
+    a.onloadedmetadata = function () {
+      if (saved > 5 && saved < (a.duration || Infinity) - 10) {
+        try { a.currentTime = saved; } catch (e) {}
+        showLectureCue(saved);
+      } else {
+        hideLectureCue();
+      }
+    };
+    showLectureBar(lec.title);
+    a.play().catch(() => alert('تعذر تشغيل المحاضرة، جرب واحدة أخرى.'));
+  };
+
+  // الحفظ المستمر: كل ٣ ثواني أثناء التشغيل، وعند الإيقاف أو الخروج
+  document.addEventListener('timeupdate', function (e) {
+    const a = e.target;
+    if (!a || a.id !== 'lecture-audio-player') return;
+    updateLectureBar();
+    const now = Date.now();
+    if (now - lectureSaveTick > 3000) {
+      lectureSaveTick = now;
+      saveLecturePosition(lectureCurrentUrl, a.currentTime);
+    }
+  }, true);
+  document.addEventListener('pause', function (e) {
+    const a = e.target;
+    if (!a || a.id !== 'lecture-audio-player') return;
+    saveLecturePosition(lectureCurrentUrl, a.currentTime);
+    updateLectureBar();
+  }, true);
+  document.addEventListener('play', function (e) {
+    const a = e.target;
+    if (!a || a.id !== 'lecture-audio-player') return;
+    updateLectureBar();
+  }, true);
+  document.addEventListener('ended', function (e) {
+    const a = e.target;
+    if (!a || a.id !== 'lecture-audio-player') return;
+    saveLecturePosition(lectureCurrentUrl, 0);
+    hideLectureCue();
+    updateLectureBar();
+    try { renderLecturesList(); } catch (err) {}
+  }, true);
+  window.addEventListener('pagehide', function () {
+    const a = lecturePlayer();
+    if (a) saveLecturePosition(lectureCurrentUrl, a.currentTime);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      const a = lecturePlayer();
+      if (a) saveLecturePosition(lectureCurrentUrl, a.currentTime);
+    }
+  });
+
   // =============================================
   // 9. الأحاديث والمعلومات
   // =============================================

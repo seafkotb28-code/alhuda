@@ -239,6 +239,11 @@
           <div id="timer-status" class="timer-status-text"></div>
         </div>
 
+        <div class="tajweed-mode-row">
+          <span class="tajweed-mode-label">شكل المصحف:</span>
+          <button type="button" class="tj-mode-btn" id="tj-mode-plain" onclick="setTajweedMode('plain')">مصحف عادي</button>
+          <button type="button" class="tj-mode-btn active" id="tj-mode-color" onclick="setTajweedMode('color')">مصحف ملون بالتجويد</button>
+        </div>
         <div class="audio-player-title" id="audio-title-display">استماع للقرآن الكريم</div>
         <button class="play-btn-custom" onclick="forcePlayAudio()">▶ تشغيل / إيقاف الصوت</button>
         <audio id="main-audio-player" controls preload="auto" onerror="handleAudioError()"></audio>
@@ -563,7 +568,7 @@
   </div>
 
   <!-- زر الخروج من وضع القراءة -->
-  <button type="button" class="focus-exit-btn" id="focus-exit-btn" style="display:none" onclick="exitFocusMode()">[[i:x]] خروج من وضع القراءة</button>
+  <button type="button" class="focus-exit-btn" id="focus-exit-btn" style="display:none" onclick="exitFocusMode()" aria-label="خروج من وضع القراءة">[[i:x]]</button>
 
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">

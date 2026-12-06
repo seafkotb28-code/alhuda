@@ -923,7 +923,7 @@ const surahNames = [
       // جوّه القارئ: الرجوع يرجّع لقائمة السور، وبعدها للرئيسية
       const active = document.querySelector('.view-section.active-view');
       const id = active ? active.id.replace('view-', '') : 'home';
-      if (id !== 'home') { showSection('home'); alhudaPushSentinel(); return; }
+      if (id !== 'home') { showSection('home'); return; }
       // إحنا في الرئيسية: هنا بس نسمح بالخروج من الموقع
       alhudaBackDepth = Math.max(0, alhudaBackDepth - 1);
     } finally {
@@ -2652,10 +2652,7 @@ function alhudaPushSentinel() {
   try { history.pushState({ alhuda: alhudaBackDepth }, ''); } catch (e) {}
 }
 window.addEventListener('load', function () {
-  setTimeout(function () {
-    window.__alhudaStarted = true;
-    alhudaPushSentinel();
-  }, 0);
+  setTimeout(function () { window.__alhudaStarted = true; }, 0);
 });
 window.addEventListener('pageshow', function (e) {
   if (e.persisted) {

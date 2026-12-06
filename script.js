@@ -913,18 +913,40 @@ const surahNames = [
     return false;
   }
 
+  // زر الرجوع: نستخدم Navigation API لو موجودة (كروم/برايف) عشان نمنع الخروج من القارئ
+  function alhudaHandleBack() {
+    if (document.body.classList.contains('focus-mode')) return true;
+    if (closeTopmostOverlay()) return true;
+    const active = document.querySelector('.view-section.active-view');
+    const id = active ? active.id.replace('view-', '') : 'home';
+    if (id !== 'home') { showSection('home'); return true; }
+    return false;
+  }
+  window.__alhudaHandleBack = alhudaHandleBack;
+
+  const alhudaHasNavApi = !!(window.navigation && window.navigation.addEventListener);
+  if (alhudaHasNavApi) {
+    window.navigation.addEventListener('navigate', function (e) {
+      if (e.navigationType !== 'traverse') return;
+      window.__navSilent = true;
+      try {
+        if (!alhudaHandleBack()) return;
+        e.intercept({
+          handler: function () {
+            return Promise.resolve();
+          }
+        });
+      } finally {
+        setTimeout(function () { window.__navSilent = false; }, 0);
+      }
+    });
+  }
+
   window.addEventListener('popstate', function () {
+    if (alhudaHasNavApi) return;
     window.__navSilent = true;
     try {
-      // وضع القراءة: زر الرجوع ميعملش حاجة خالص وميخرجش من الموقع
-      if (document.body.classList.contains('focus-mode')) { alhudaPushSentinel(); return; }
-      // أي نافذة أو قائمة مفتوحة: الرجوع يقفلها
-      if (closeTopmostOverlay()) { alhudaPushSentinel(); return; }
-      // جوّه القارئ: الرجوع يرجّع لقائمة السور، وبعدها للرئيسية
-      const active = document.querySelector('.view-section.active-view');
-      const id = active ? active.id.replace('view-', '') : 'home';
-      if (id !== 'home') { showSection('home'); return; }
-      // إحنا في الرئيسية: هنا بس نسمح بالخروج من الموقع
+      if (alhudaHandleBack()) { alhudaPushSentinel(); return; }
       alhudaBackDepth = Math.max(0, alhudaBackDepth - 1);
     } finally {
       setTimeout(function () { window.__navSilent = false; }, 0);

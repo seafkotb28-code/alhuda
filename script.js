@@ -933,6 +933,9 @@ const surahNames = [
         if (!alhudaHandleBack()) return;
         e.intercept({
           handler: function () {
+            // نرجّع سجل جديد مكان اللي اتحرك عشان الموضع يفضل زي ما هو
+            alhudaBackDepth++;
+            try { history.pushState({ alhuda: alhudaBackDepth }, ''); } catch (err) {}
             return Promise.resolve();
           }
         });

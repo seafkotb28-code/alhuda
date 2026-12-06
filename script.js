@@ -882,6 +882,8 @@ const surahNames = [
   let alhudaBackDepth = 0;
   function navPushState() {
     if (window.__navSilent || !window.__alhudaStarted) return;
+    // سجل واحد بس محفوظ دايمًا: أول ضغطة رجوع تتفهم جوّه الموقع
+    if (alhudaBackDepth > 0) return;
     alhudaBackDepth++;
     try { history.pushState({ alhuda: alhudaBackDepth }, ''); } catch (e) {}
   }

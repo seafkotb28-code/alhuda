@@ -2895,3 +2895,43 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   #view-quran .surah-reader-box { padding-left: 0; padding-right: 0; }
   #view-quran .ayah-block { padding: 16px 26px 16px 0; }
 }
+
+
+/* ===== المحاضرات: متابعة الموضع والمشغّل الداكن ===== */
+.lecture-resume {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+.lecture-resume-cue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(53, 196, 138, 0.12);
+  border: 1px solid rgba(53, 196, 138, 0.3);
+  color: #d8e6df;
+  font-size: 0.78rem;
+}
+.lecture-resume-cue button {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8f0ec;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.lecture-player { position: static; margin-top: 10px; }
+.lecture-seek {
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--primary-color);
+}
+#lecture-audio-player { display: none; }

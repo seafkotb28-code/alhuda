@@ -563,11 +563,11 @@
 .surah-title-ar { font-size: 1rem; font-weight: 700; color: var(--primary-color); }
 
 .surah-reader-box {
-  background: var(--bg-main);
-  border: 1px solid var(--border-color);
-  padding: 18px 14px;
-  border-radius: var(--radius-md);
-  margin-top: 12px;
+  background: transparent;
+  border: none;
+  padding: 4px 0 18px;
+  border-radius: 0;
+  margin-top: 8px;
 }
 
 .surah-hint-bar {
@@ -2597,7 +2597,7 @@ body.story-open { overflow: hidden; }
 
 .ayah-block {
   position: relative;
-  padding: 20px 40px 20px 6px;
+  padding: 18px 30px 18px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   cursor: pointer;
 }
@@ -2885,3 +2885,13 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   cursor: pointer;
 }
 .qword-act:last-child { margin-bottom: 0; }
+
+
+/* توسيع مساحة القراءة على الموبايل */
+#view-quran .surah-reader-box { margin-left: 0; margin-right: 0; }
+#view-quran .ayah-block-text { font-size: 1.58rem; }
+@media (max-width: 520px) {
+  #view-quran { padding-left: 6px; padding-right: 6px; }
+  #view-quran .surah-reader-box { padding-left: 0; padding-right: 0; }
+  #view-quran .ayah-block { padding: 16px 26px 16px 0; }
+}

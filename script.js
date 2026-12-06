@@ -119,36 +119,83 @@ function hydrateIcons(root) {
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     let alhudaSwRefreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (alhudaSwRefreshing) return;
-      alhudaSwRefreshing = true;
-      location.reload();
-    });
+    let alhudaPendingApply = false;
+
+    function alhudaActiveSwVersion() {
+      return new Promise((resolve) => {
+        const c = navigator.serviceWorker.controller;
+        if (!c) return resolve(null);
+        let done = false;
+        const finish = (v) => { if (!done) { done = true; resolve(v); } };
+        setTimeout(() => finish(null), 1500);
+        try {
+          const ch = new MessageChannel();
+          ch.port1.onmessage = (ev) => finish(ev.data && ev.data.version ? ev.data.version : null);
+          c.postMessage({ type: 'GET_VERSION' }, [ch.port2]);
+        } catch (e) { finish(null); }
+      });
+    }
+
+    async function alhudaServerSwVersion() {
+      try {
+        const res = await fetch('./sw.js?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return null;
+        const txt = await res.text();
+        const m = txt.match(/CACHE_VERSION\s*=\s*['\"]([^'\"]+)['\"]/);
+        return m ? m[1] : null;
+      } catch (e) { return null; }
+    }
+
+    function hideAlhudaUpdateBar() {
+      const b = document.getElementById('alhuda-update-bar');
+      if (b) b.remove();
+    }
+
     function alhudaUpdateBar(reg) {
       if (document.getElementById('alhuda-update-bar')) return;
       const bar = document.createElement('div');
       bar.id = 'alhuda-update-bar';
       bar.className = 'update-bar';
       bar.innerHTML = '<span>نسخة جديدة من الهدى جاهزة</span><button type="button">تحديث الآن</button>';
-      bar.querySelector('button').addEventListener('click', () => {
-        bar.querySelector('button').textContent = 'جاري التحديث…';
+      bar.querySelector('button').addEventListener('click', async () => {
+        const btn = bar.querySelector('button');
+        btn.textContent = 'جاري التحديث…';
+        alhudaPendingApply = true;
         try { if (reg.waiting) reg.waiting.postMessage('SKIP_WAITING'); } catch (e) {}
-        setTimeout(() => location.reload(), 1200);
+        try { await reg.update(); } catch (e) {}
+        setTimeout(() => { if (!alhudaSwRefreshing) { alhudaSwRefreshing = true; location.reload(); } }, 2500);
       });
       document.body.appendChild(bar);
     }
+
+    async function alhudaCheckSwVersion(reg) {
+      const active = await alhudaActiveSwVersion();
+      const server = await alhudaServerSwVersion();
+      if (!server || !active) return;
+      if (active === server) { hideAlhudaUpdateBar(); return; }
+      alhudaUpdateBar(reg);
+    }
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (alhudaSwRefreshing) return;
+      alhudaSwRefreshing = true;
+      location.reload();
+    });
+
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
         window.__alhudaSW = reg;
-        if (reg.waiting && navigator.serviceWorker.controller) alhudaUpdateBar(reg);
+        setTimeout(() => { alhudaCheckSwVersion(reg); }, 1200);
         reg.addEventListener('updatefound', () => {
           const worker = reg.installing;
           if (!worker) return;
           worker.addEventListener('statechange', () => {
-            if (worker.state === 'installed' && navigator.serviceWorker.controller) alhudaUpdateBar(reg);
+            if (worker.state !== 'installed' || !navigator.serviceWorker.controller) return;
+            if (alhudaPendingApply) { try { worker.postMessage('SKIP_WAITING'); } catch (e) {} }
+            alhudaCheckSwVersion(reg);
           });
         });
-        const alhudaCheck = () => { reg.update().catch(() => {}); };
+        const alhudaCheck = () => { reg.update().catch(() => {}); alhudaCheckSwVersion(reg); };
         setInterval(alhudaCheck, 10 * 60 * 1000);
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') alhudaCheck();
@@ -157,8 +204,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       }).catch((e) => console.warn('Service worker registration failed:', e));
     });
   }
-  
-  // =============================================
+    // =============================================
   // Firebase Configuration
   // =============================================
   const firebaseConfig = {
@@ -764,8 +810,8 @@ const surahNames = [
     if (dx < 0) window.mushafNextPage(); else window.mushafPrevPage();
   }, { passive: true });
 
-  async function openSurah(id, name) {
-    if (typeof navPushState === 'function') navPushState();
+  async function openSurah(id, name, noPush) {
+    if (!noPush && typeof navPushState === 'function') navPushState();
     currentSurahNum = id;
     currentSurahName = name;
     inlineTafsirOn = false;
@@ -784,11 +830,12 @@ const surahNames = [
   
     const textDisplay = document.getElementById('surah-text-content');
     textDisplay.innerText = "جاري تحميل الآيات المباركة...";
+    syncTajweedModeUI();
   
     try {
       const [data, tjRules] = await Promise.all([
         fetch(`https://api.alquran.cloud/v1/surah/${id}`).then(r => r.json()),
-        fetchTajweedChapter(id).catch(() => null)
+        (tajweedOn() ? fetchTajweedChapter(id).catch(() => null) : Promise.resolve(null))
       ]);
       let surahHtml = "";
       
@@ -811,7 +858,7 @@ const surahNames = [
             dropped = 0; // أحكام التجويد منشورة لكل آية بدون البسملة، والنص بعد الحذف يطابقها
           }
         }
-        const rules = tjRules ? tjRules[a.numberInSurah] : null;
+        const rules = (tjRules && tajweedOn()) ? tjRules[a.numberInSurah] : null;
         const shown = rules ? colorizeAyah(text, rules, dropped) : escapeAyahHtml(text);
         const marked = bmMap[id + ':' + a.numberInSurah] ? ' on' : '';
 
@@ -846,7 +893,6 @@ const surahNames = [
   }
 
   function closeTopmostOverlay() {
-    if (document.body.classList.contains('focus-mode')) { exitFocusMode(); return true; }
     if (document.getElementById('qword-menu')) { closeWordMenu(); return true; }
     const ayahSheet = document.getElementById('ayah-sheet');
     if (ayahSheet && ayahSheet.style.display === 'flex') { closeAyahSheet(); return true; }
@@ -866,6 +912,12 @@ const surahNames = [
   }
 
   window.addEventListener('popstate', function () {
+    // في وضع القراءة: زر الرجوع ميعملش حاجة، ميقفلش الوضع وميخرجش من الموقع
+    if (document.body.classList.contains('focus-mode')) {
+      alhudaBackDepth++;
+      try { history.pushState({ alhuda: alhudaBackDepth }, ''); } catch (e) {}
+      return;
+    }
     alhudaBackDepth = Math.max(0, alhudaBackDepth - 1);
     window.__navSilent = true;
     try {
@@ -907,6 +959,22 @@ const surahNames = [
   // =============================================
   // التجويد الملون: ألوان الأحكام فوق نفس نص الآيات بدون تغيير أي حرف
   // =============================================
+  function tajweedOn() {
+    try { return localStorage.getItem('alhoda-tajweed') !== '0'; } catch (e) { return true; }
+  }
+  function syncTajweedModeUI() {
+    const on = tajweedOn();
+    const cb = document.getElementById('tj-mode-color'), pb = document.getElementById('tj-mode-plain');
+    if (cb) cb.classList.toggle('active', on);
+    if (pb) pb.classList.toggle('active', !on);
+  }
+  window.syncTajweedModeUI = syncTajweedModeUI;
+  window.setTajweedMode = function (mode) {
+    try { localStorage.setItem('alhoda-tajweed', mode === 'plain' ? '0' : '1'); } catch (e) {}
+    syncTajweedModeUI();
+    if (currentSurahNum) openSurah(currentSurahNum, currentSurahName, true);
+  };
+
   const TAJ_MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200C\u200D\u2060\uFEFF\u0653-\u0655]/g;
   const TAJ_CLASSES = {
     ham_wasl: 'tj-grey', laam_shamsiyah: 'tj-grey', silent: 'tj-grey',

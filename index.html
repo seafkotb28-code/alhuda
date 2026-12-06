@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0a0f0d">
   <meta name="description" content="الهدى — قرآن وأذكار وسبحة وقبلة ومواقيت صلاة في تطبيق واحد.">
   
@@ -208,7 +208,11 @@
     </div>
 
     <div id="surah-reading-container" style="display: none;">
-      <div class="audio-player-box">
+      <div class="quran-toolbar-row">
+        <button type="button" class="quran-tool-btn" id="quran-tools-btn" onclick="toggleQuranTools()">[[i:volume]] الاستماع والإعدادات</button>
+        <button type="button" class="quran-tool-btn" onclick="openQuranIndex()">[[i:list]] الفهرس</button>
+      </div>
+      <div class="audio-player-box quran-tools-panel" id="quran-tools-panel" style="display:none">
         <div class="quran-player-header">
           <label for="reciter-select">اختر القارئ المفضّل:</label>
           <button class="bookmark-btn" onclick="bookmarkCurrentSurah()">حفظ موضع القراءة [[i:bookmark]]</button>
@@ -239,9 +243,20 @@
         <div class="audio-player-title" id="audio-title-display">استماع للقرآن الكريم</div>
         <button class="play-btn-custom" onclick="forcePlayAudio()">▶ تشغيل / إيقاف الصوت</button>
         <audio id="main-audio-player" controls preload="auto" onerror="handleAudioError()"></audio>
+
+  <!-- شريط المشغّل السفلي -->
+  <div class="qplayer" id="qplayer-bar" style="display:none">
+    <button type="button" class="qplayer-btn" id="qplayer-toggle" onclick="qplayerToggle()">تشغيل</button>
+    <div class="qplayer-info">
+      <span class="qplayer-title" id="qplayer-title"></span>
+      <span class="qplayer-sub" id="qplayer-sub"></span>
+    </div>
+    <button type="button" class="qplayer-stop" onclick="qplayerStop()">إيقاف</button>
+  </div>
       </div>
 
       <div class="surah-reader-box">
+        <div class="quran-pos-bar" id="quran-pos-bar"><span id="quran-pos-text">الجزء الأول</span></div>
         <div class="surah-tools-bar">
           <button class="inline-tafsir-toggle" id="inline-tafsir-toggle" onclick="toggleInlineTafsir(this)">[[i:book]] التفسير تحت الآيات (الميسّر + المختصر)</button>
         </div>
@@ -515,12 +530,29 @@
         <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('hadith')"><span>[[i:scroll]]</span>الأحاديث</button>
         <button class="more-sheet-item" onclick="closeMoreSheet(); showSection('info')"><span>[[i:info]]</span>معلومات</button>
         <button class="more-sheet-item" onclick="closeMoreSheet(); openHistory()"><span>[[i:chart]]</span>سجلي</button>
+        <button class="more-sheet-item" id="install-app-btn" style="display:none" onclick="closeMoreSheet(); installAlhuda()"><span>[[i:home]]</span>تثبيت التطبيق</button>
       </div>
       <div class="app-version" id="app-version">الإصدار —</div>
     </div>
   </div>
 
   <audio id="azan-audio-player" preload="none"></audio>
+
+  <!-- فهرس القرآن: السور والأرباع -->
+  <div class="qidx-overlay" id="quran-index-sheet" style="display:none" onclick="if(event.target===this)closeQuranIndex()">
+    <div class="qidx-card">
+      <div class="qidx-head">
+        <h3>فهرس القرآن</h3>
+        <button type="button" class="qidx-close" onclick="closeQuranIndex()">[[i:x]]</button>
+      </div>
+      <div class="qidx-tabs">
+        <button type="button" class="qidx-tab active" id="qidx-tab-surah" onclick="qidxTab('surah')">السور</button>
+        <button type="button" class="qidx-tab" id="qidx-tab-rub" onclick="qidxTab('rub')">الأرباع</button>
+      </div>
+      <input type="text" class="qidx-search" id="qidx-search" placeholder="ابحث باسم السورة أو رقم الجزء" oninput="qidxFilter(this.value)">
+      <div class="qidx-list" id="qidx-list"></div>
+    </div>
+  </div>
 
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
@@ -533,6 +565,7 @@
 
 </div>
 
+  <script src="quran-meta.js"></script>
 <script src="script.js"></script>
 <script src="azkar.js"></script>
 <script src="features.js"></script>

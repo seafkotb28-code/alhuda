@@ -151,7 +151,6 @@
         <select id="azan-voice-select" onchange="changeAzanVoice(this.value)">
           <option value="makkah">أذان الحرم المكي الشريف</option>
           <option value="madinah">أذان الحرم المدني الشريف</option>
-          <option value="afasy">أذان الشيخ مشاري العفاسي</option>
           <option value="qatami">أذان الشيخ ناصر القطامي</option>
           <option value="abdulbasit">أذان الشيخ عبد الباسط عبد الصمد</option>
         </select>
@@ -219,7 +218,6 @@
         </div>
         <select id="reciter-select" class="reciter-select-box" onchange="changeReciter()">
           <option value="lhdan">الشيخ محمد اللحيدان</option>
-          <option value="afs">الشيخ مشاري راشد العفاسي</option>
           <option value="qtm">الشيخ ناصر القطامي</option>
           <option value="rkrd">الشيخ رعد الكردي</option>
           <option value="husr">الشيخ محمود خليل الحصري</option>
@@ -361,7 +359,20 @@
     </div>
     <div class="lecture-inapp-player">
       <div class="lecture-now-playing" id="lecture-now-title">اختر محاضرة للاستماع المباشر</div>
-      <audio id="lecture-audio-player" controls style="width:100%; margin-top:8px;"></audio>
+      <div class="lecture-resume-cue" id="lecture-resume-cue" style="display:none">
+        <span id="lecture-resume-text"></span>
+        <button type="button" onclick="lectureRestart()">من البداية</button>
+      </div>
+      <audio id="lecture-audio-player" preload="metadata"></audio>
+      <div class="qplayer lecture-player" id="lecture-bar" style="display:none">
+        <button type="button" class="qplayer-btn" id="lec-toggle" onclick="lectureToggle()">تشغيل</button>
+        <div class="qplayer-info">
+          <span class="qplayer-title" id="lec-title"></span>
+          <span class="qplayer-sub" id="lec-time">00:00</span>
+        </div>
+        <button type="button" class="qplayer-stop" onclick="lectureStop()">إيقاف</button>
+      </div>
+      <input type="range" class="lecture-seek" id="lec-seek" min="0" max="1000" value="0" oninput="lectureSeek(this.value)">
     </div>
     <div class="lecture-list" id="lectures-container"></div>
   </div>

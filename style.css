@@ -2955,22 +2955,30 @@ body.focus-mode .surah-reader-box { padding-bottom: 24px; }
 body.focus-mode .ayah-block { padding-top: 22px; padding-bottom: 22px; }
 .focus-exit-btn {
   position: fixed;
-  top: calc(10px + env(safe-area-inset-top));
-  left: 10px;
+  top: calc(8px + env(safe-area-inset-top));
+  left: 8px;
   z-index: 500;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(10, 18, 14, 0.72);
-  color: #a9c0b5;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(10, 18, 14, 0.55);
+  color: #8fa79d;
   font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  opacity: 0.72;
+  font-size: 0.78rem;
+  line-height: 1;
+  opacity: 0.6;
   cursor: pointer;
   backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent;
 }
 .focus-exit-btn:active { opacity: 1; }
+
+.tajweed-mode-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 10px 0 4px; }
+.tajweed-mode-label { color: #9fb4ae; font-size: 13px; }
+.tj-mode-btn { flex: 1 1 auto; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); color: #cfe0da; border-radius: 10px; padding: 8px 10px; font-family: inherit; font-size: 13px; cursor: pointer; }
+.tj-mode-btn.active { border-color: var(--primary-color); color: var(--primary-color); background: rgba(46,204,113,0.12); }

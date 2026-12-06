@@ -962,7 +962,8 @@ const surahNames = [
     return map;
   }
 
-  // يلوّن نص الآية كما هو تمامًا (نفس الحروف والحركات) بمحاذاة الحروف الأساس
+  // يلوّن نص الآية كما هو تمامًا، بلون واحد لكل كلمة (من غير تقسيم الكلمة نفسها)
+  // التقسيم داخل الكلمة يكسر تشكيل الحروف على الموبايل ويُظهر مربعات، فالأمان تلوين الكلمة كاملة
   function colorizeAyah(text, rules, skip) {
     if (!rules || !text) return escapeAyahHtml(text || '');
     const r = skip ? rules.slice(skip) : rules;
@@ -975,19 +976,23 @@ const surahNames = [
       else baseOf.push(last);
     }
     if (idx !== r.length) return escapeAyahHtml(text);
-    let html = '', cur = null, buf = '';
+    let html = '', word = '', counts = null;
+    const flush = () => {
+      if (!word) return;
+      let best = '', bestN = 0;
+      if (counts) for (const k in counts) { if (counts[k] > bestN) { best = k; bestN = counts[k]; } }
+      html += best ? '<span class="' + best + '">' + escapeAyahHtml(word) + '</span>' : escapeAyahHtml(word);
+      word = ''; counts = null;
+    };
     for (let k = 0; k < chars.length; k++) {
+      if (/\s/.test(chars[k])) { flush(); html += escapeAyahHtml(chars[k]); continue; }
+      word += chars[k];
       const cls = baseOf[k];
-      if (cls !== cur) {
-        if (buf) html += cur ? '<span class="' + cur + '">' + escapeAyahHtml(buf) + '</span>' : escapeAyahHtml(buf);
-        buf = chars[k]; cur = cls;
-      } else buf += chars[k];
+      if (cls) { counts = counts || {}; counts[cls] = (counts[cls] || 0) + 1; }
     }
-    if (buf) html += cur ? '<span class="' + cur + '">' + escapeAyahHtml(buf) + '</span>' : escapeAyahHtml(buf);
+    flush();
     return html;
   }
-
-  window.__tj = { fetchTajweedChapter, colorizeAyah, parseTajweedChapter, countBaseLetters, TAJ_CLASSES };
 
   // =============================================
   // فهرس القرآن: السور والأرباع + شريط الموضع

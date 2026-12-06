@@ -940,7 +940,7 @@ const surahNames = [
         if (raw.startsWith('</tajweed>', i)) { cls = null; i += 10; continue; }
         if (raw[i] === '<') { const gt2 = raw.indexOf('>', i); i = gt2 < 0 ? raw.length : gt2 + 1; continue; }
         const bare = raw[i].replace(TAJ_MARKS, '');
-        if (bare.trim()) rules.push(cls || '');
+        if (bare.trim()) rules.push({ ch: bare, rule: cls || '' });
         i++;
       }
       const ayahNo = v.verse_number || (v.verse_key ? parseInt(String(v.verse_key).split(':')[1], 10) : null);
@@ -962,20 +962,45 @@ const surahNames = [
     return map;
   }
 
-  // يلوّن نص الآية كما هو تمامًا، بلون واحد لكل كلمة (من غير تقسيم الكلمة نفسها)
-  // التقسيم داخل الكلمة يكسر تشكيل الحروف على الموبايل ويُظهر مربعات، فالأمان تلوين الكلمة كاملة
+  // محاذاة الحروف الأساس بين نص الموقع ونص الأحكام (LCS) — عشان أي آية تتلوّن
+  function alignRules(siteBase, tjBase) {
+    const n = siteBase.length, m = tjBase.length;
+    const map = new Array(n).fill('');
+    if (!m) return map;
+    if (n === m) { for (let i = 0; i < n; i++) map[i] = tjBase[i].cls || ''; return map; }
+    if (n * m > 40000) {
+      for (let i = 0; i < n; i++) { const j = Math.round(i * (m - 1) / Math.max(n - 1, 1)); map[i] = (tjBase[j] && tjBase[j].cls) || ''; }
+      return map;
+    }
+    const dp = [];
+    for (let i = 0; i <= n; i++) dp.push(new Int16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        dp[i][j] = siteBase[i] === tjBase[j].ch ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (siteBase[i] === tjBase[j].ch) { map[i] = tjBase[j].cls || ''; i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+      else j++;
+    }
+    return map;
+  }
+
+  // يلوّن نص الآية كما هو، بلون واحد لكل كلمة (تقسيم الكلمة يكسر التشكيل ويُظهر مربعات)
   function colorizeAyah(text, rules, skip) {
     if (!rules || !text) return escapeAyahHtml(text || '');
     const r = skip ? rules.slice(skip) : rules;
     const chars = Array.from(text);
-    const baseOf = [];
-    let idx = 0, last = '';
-    for (const ch of chars) {
-      const bare = ch.replace(TAJ_MARKS, '');
-      if (bare.trim()) { last = TAJ_CLASSES[r[idx]] || ''; idx++; baseOf.push(last); }
-      else baseOf.push(last);
+    const siteBase = [], tjBase = [];
+    for (const ch of chars) { const b = ch.replace(TAJ_MARKS, ''); if (b.trim()) siteBase.push(b); }
+    for (let k = 0; k < r.length; k++) {
+      const ch = (r[k] && r[k].ch) || '';
+      tjBase.push({ ch: ch, cls: TAJ_CLASSES[(r[k] && r[k].rule) || ''] || '' });
     }
-    if (idx !== r.length) return escapeAyahHtml(text);
+    const ruleAt = alignRules(siteBase, tjBase);
+    let bi = 0;
     let html = '', word = '', counts = null;
     const flush = () => {
       if (!word) return;
@@ -987,8 +1012,12 @@ const surahNames = [
     for (let k = 0; k < chars.length; k++) {
       if (/\s/.test(chars[k])) { flush(); html += escapeAyahHtml(chars[k]); continue; }
       word += chars[k];
-      const cls = baseOf[k];
-      if (cls) { counts = counts || {}; counts[cls] = (counts[cls] || 0) + 1; }
+      const bare = chars[k].replace(TAJ_MARKS, '');
+      if (bare.trim()) {
+        const cls = ruleAt[bi] || '';
+        bi++;
+        if (cls) { counts = counts || {}; counts[cls] = (counts[cls] || 0) + 1; }
+      }
     }
     flush();
     return html;

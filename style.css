@@ -2948,9 +2948,14 @@ body.focus-mode .quran-pos-bar,
 body.focus-mode .qplayer {
   display: none !important;
 }
-body.focus-mode { background: #060a08; }
+body.focus-mode { background: #111a16; min-height: 100dvh; }
+html:has(body.focus-mode) { background: #111a16; }
+body.focus-mode .container,
+body.focus-mode #view-quran,
+body.focus-mode .surah-reader-box { background: #111a16; border-radius: 0; box-shadow: none; }
+body.focus-mode .container { min-height: 100dvh; }
 body.focus-mode .container { padding: 0; max-width: 100%; }
-body.focus-mode #view-quran { padding: 6px 10px 24px; }
+body.focus-mode #view-quran { padding: 6px 10px calc(16px + env(safe-area-inset-bottom)); }
 body.focus-mode .surah-reader-box { padding-bottom: 24px; }
 body.focus-mode .ayah-block { padding-top: 22px; padding-bottom: 22px; }
 .focus-exit-btn {

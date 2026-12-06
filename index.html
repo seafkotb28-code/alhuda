@@ -210,6 +210,7 @@
       <div class="quran-toolbar-row">
         <button type="button" class="quran-tool-btn" id="quran-tools-btn" onclick="toggleQuranTools()">[[i:volume]] الاستماع والإعدادات</button>
         <button type="button" class="quran-tool-btn" onclick="openQuranIndex()">[[i:list]] الفهرس</button>
+        <button type="button" class="quran-tool-btn" onclick="toggleFocusMode()">[[i:book-open]] وضع القراءة</button>
       </div>
       <div class="audio-player-box quran-tools-panel" id="quran-tools-panel" style="display:none">
         <div class="quran-player-header">
@@ -560,6 +561,9 @@
       <div class="qidx-list" id="qidx-list"></div>
     </div>
   </div>
+
+  <!-- زر الخروج من وضع القراءة -->
+  <button type="button" class="focus-exit-btn" id="focus-exit-btn" style="display:none" onclick="exitFocusMode()">[[i:x]] خروج من وضع القراءة</button>
 
   <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">

@@ -912,24 +912,22 @@ const surahNames = [
   }
 
   window.addEventListener('popstate', function () {
-    // في وضع القراءة: زر الرجوع ميعملش حاجة، ميقفلش الوضع وميخرجش من الموقع
-    if (document.body.classList.contains('focus-mode')) {
-      alhudaBackDepth++;
-      try { history.pushState({ alhuda: alhudaBackDepth }, ''); } catch (e) {}
-      return;
-    }
-    alhudaBackDepth = Math.max(0, alhudaBackDepth - 1);
     window.__navSilent = true;
     try {
-      if (closeTopmostOverlay()) return;
+      // وضع القراءة: زر الرجوع ميعملش حاجة خالص وميخرجش من الموقع
+      if (document.body.classList.contains('focus-mode')) { alhudaPushSentinel(); return; }
+      // أي نافذة أو قائمة مفتوحة: الرجوع يقفلها
+      if (closeTopmostOverlay()) { alhudaPushSentinel(); return; }
+      // جوّه القارئ: الرجوع يرجّع لقائمة السور، وبعدها للرئيسية
       const active = document.querySelector('.view-section.active-view');
       const id = active ? active.id.replace('view-', '') : 'home';
-      if (id !== 'home') showSection('home');
+      if (id !== 'home') { showSection('home'); alhudaPushSentinel(); return; }
+      // إحنا في الرئيسية: هنا بس نسمح بالخروج من الموقع
+      alhudaBackDepth = Math.max(0, alhudaBackDepth - 1);
     } finally {
       setTimeout(function () { window.__navSilent = false; }, 0);
     }
   });
-
   // تثبيت التطبيق على الشاشة الرئيسية
   let alhudaInstallEvent = null;
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -2647,4 +2645,19 @@ const lecturesData = [
   }
   function closeMoreSheet() { document.getElementById('more-sheet').style.display = 'none'; }
 
-window.addEventListener('load', function () { setTimeout(function () { window.__alhudaStarted = true; }, 0); });
+function alhudaPushSentinel() {
+  alhudaBackDepth++;
+  try { history.pushState({ alhuda: alhudaBackDepth }, ''); } catch (e) {}
+}
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    window.__alhudaStarted = true;
+    alhudaPushSentinel();
+  }, 0);
+});
+window.addEventListener('pageshow', function (e) {
+  if (e.persisted) {
+    window.__alhudaStarted = true;
+    alhudaPushSentinel();
+  }
+});

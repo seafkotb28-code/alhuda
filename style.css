@@ -2935,3 +2935,42 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   accent-color: var(--primary-color);
 }
 #lecture-audio-player { display: none; }
+
+
+/* ===== وضع القراءة بملء الشاشة ===== */
+body.focus-mode .top-date-bar,
+body.focus-mode header,
+body.focus-mode .bottom-nav,
+body.focus-mode .section-header-bar,
+body.focus-mode .quran-toolbar-row,
+body.focus-mode .quran-goal-box,
+body.focus-mode .quran-pos-bar,
+body.focus-mode .qplayer {
+  display: none !important;
+}
+body.focus-mode { background: #060a08; }
+body.focus-mode .container { padding: 0; max-width: 100%; }
+body.focus-mode #view-quran { padding: 6px 10px 24px; }
+body.focus-mode .surah-reader-box { padding-bottom: 24px; }
+body.focus-mode .ayah-block { padding-top: 22px; padding-bottom: 22px; }
+.focus-exit-btn {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 10px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 18, 14, 0.72);
+  color: #a9c0b5;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.72;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.focus-exit-btn:active { opacity: 1; }

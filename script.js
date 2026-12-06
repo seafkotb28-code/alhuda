@@ -846,6 +846,7 @@ const surahNames = [
   }
 
   function closeTopmostOverlay() {
+    if (document.body.classList.contains('focus-mode')) { exitFocusMode(); return true; }
     if (document.getElementById('qword-menu')) { closeWordMenu(); return true; }
     const ayahSheet = document.getElementById('ayah-sheet');
     if (ayahSheet && ayahSheet.style.display === 'flex') { closeAyahSheet(); return true; }
@@ -1025,6 +1026,29 @@ const surahNames = [
     flush();
     return html;
   }
+
+  // =============================================
+  // وضع القراءة بملء الشاشة (تركيز)
+  // =============================================
+  window.toggleFocusMode = function () {
+    const on = !document.body.classList.contains('focus-mode');
+    if (on) {
+      if (typeof navPushState === 'function') navPushState();
+      document.body.classList.add('focus-mode');
+      const btn = document.getElementById('focus-exit-btn');
+      if (btn) btn.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    } else {
+      exitFocusMode();
+    }
+    setTimeout(function () { try { updateQuranPosition(); } catch (e) {} }, 200);
+  };
+  function exitFocusMode() {
+    document.body.classList.remove('focus-mode');
+    const btn = document.getElementById('focus-exit-btn');
+    if (btn) btn.style.display = 'none';
+  }
+  window.exitFocusMode = exitFocusMode;
 
   // =============================================
   // فهرس القرآن: السور والأرباع + شريط الموضع

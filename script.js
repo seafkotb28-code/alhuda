@@ -1186,7 +1186,11 @@ const surahNames = [
     } else audioPlayer.pause();
     setTimeout(updateQPlayerIcon, 120);
   }
-  function changeReciter() { updateAudioSource(); }
+  function changeReciter() {
+    const sel = document.getElementById('reciter-select');
+    if (sel) { try { localStorage.setItem('alhoda-reciter', sel.value); } catch (e) {} }
+    updateAudioSource();
+  }
   
   function bookmarkCurrentSurah() {
     const bookmarkData = { surahNum: currentSurahNum, surahName: currentSurahName };
@@ -1274,6 +1278,37 @@ const surahNames = [
   };
   window.qplayerStop = function () { window.stopAllAudio(); };
 
+  // مصادر صوت الآية لكل قارئ (everyayah) — نفس القارئ المختار في الإعدادات
+  const AYAH_CDN = {
+    lhdan: 'Alafasy_128kbps',
+    afs: 'Alafasy_128kbps',
+    qtm: 'Nasser_Alqatami_128kbps',
+    rkrd: 'Alafasy_128kbps',
+    husr: 'Husary_128kbps',
+    husr_mjwd: 'Husary_Mujawwad_64kbps',
+    minsh: 'Minshawy_Murattal_128kbps',
+    basit: 'Abdul_Basit_Murattal_192kbps',
+    dossari: 'Yasser_Ad-Dussary_128kbps',
+    ajbr: 'Ali_Jaber_64kbps'
+  };
+  function currentReciter() {
+    const sel = document.getElementById('reciter-select');
+    return (sel && sel.value) || localStorage.getItem('alhoda-reciter') || 'lhdan';
+  }
+  function ayahAudioFolder() { return AYAH_CDN[currentReciter()] || 'Yasser_Ad-Dussary_128kbps'; }
+  function reciterLabel() {
+    const sel = document.getElementById('reciter-select');
+    if (sel && sel.selectedIndex >= 0) return sel.options[sel.selectedIndex].text.replace('الشيخ ', '');
+    return '';
+  }
+  function restoreReciterChoice() {
+    const saved = localStorage.getItem('alhoda-reciter');
+    const sel = document.getElementById('reciter-select');
+    if (saved && sel) { sel.value = saved; }
+  }
+  window.addEventListener('DOMContentLoaded', function () { try { restoreReciterChoice(); } catch (e) {} });
+
+
   // صوت الآية: مشغّل واحد فقط، ويبدأ من أول الآية
   function playAyahAudio(surahNum, ayahNum) {
     const main = document.getElementById('main-audio-player');
@@ -1283,10 +1318,11 @@ const surahNames = [
       try { alhudaAyahAudio.src = ''; } catch (e) {}
       alhudaAyahAudio = null;
     }
-    const url = `https://github.com/quran-by-verses/yaser-aldosry-128/raw/refs/heads/main/verses/${String(surahNum).padStart(3, '0')}${String(ayahNum).padStart(3, '0')}.mp3`;
+    const folder = ayahAudioFolder();
+    const url = `https://everyayah.com/data/${folder}/${String(surahNum).padStart(3, '0')}${String(ayahNum).padStart(3, '0')}.mp3`;
     const fb = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${surahNum}${String(ayahNum).padStart(3, '0')}.mp3`;
     const surahLabel = 'سورة ' + (surahNames[surahNum - 1] || surahNum);
-    const sub = 'الآية ' + toArabicDigits(ayahNum);
+    const sub = 'الآية ' + toArabicDigits(ayahNum) + (reciterLabel() ? ' · ' + reciterLabel() : '');
 
     const a = new Audio(url);
     alhudaAyahAudio = a;
